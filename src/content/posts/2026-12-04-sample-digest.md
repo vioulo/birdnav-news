@@ -7,6 +7,7 @@ tags:
   - 占位
 type: digest
 note: "Placeholder, not news"
+draft: true
 ---
 
 这是一篇**示例**。下面每一条都是占位句子，==不是已经发生的新闻==。[^note]

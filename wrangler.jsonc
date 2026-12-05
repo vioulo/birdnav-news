@@ -12,5 +12,8 @@
     "not_found_handling": "404-page",
     // /news redirects to /news/ (dist/news/index.html). rss.xml and feed.json are files, not HTML.
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Non-production branches run `npx wrangler preview`. Wrangler rejects that
+  // command when this block is absent. Empty is enough: assets stay above.
+  "previews": {}
 }
