@@ -25,9 +25,10 @@ writeFileSync(
   `<!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<title>BirdNav 新闻</title>
+<title>BirdNav News</title>
 <meta http-equiv="refresh" content="0; url=/news/">
 <link rel="canonical" href="/news/">
-<p><a href="/news/">BirdNav 新闻</a></p>
+<link rel="icon" href="/news/favicon.ico" sizes="32x32">
+<p><a href="/news/">BirdNav News</a></p>
 `,
 );

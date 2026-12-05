@@ -6,12 +6,14 @@
 // Turned off with gloss.marginNotes in src/config.ts (then footnotes render as usual).
 //
 // glossMarks: ==highlighted== becomes <mark>, ++underlined++ a hand-drawn underline span.
+// A text run that starts with 【传言】 wraps that prefix in span.rumor; the characters stay.
 // Both work inside one run of plain text: they do not span links, emphasis or code.
 // It also marks a caption: a paragraph wholly in emphasis right after a paragraph holding only
 // an image gets class gloss-caption. And an attribution: the last paragraph of a blockquote,
 // when it starts with an em dash, gets class gloss-attribution.
 import type { SatteriProcessorOptions } from '@astrojs/markdown-satteri';
 import { ui } from '../config.ts';
+import { RUMOR_MARK } from './text.ts';
 
 type Entry = NonNullable<SatteriProcessorOptions['mdastPlugins']>[number];
 type Plugin = Extract<Entry, { name: string }>;
@@ -174,7 +176,23 @@ export const glossMarks: Plugin = {
     }
   },
   text(node, ctx) {
-    const parts = splitMarks(node.value);
-    if (parts) ctx.replaceNode(node, parts as never);
+    const value = node.value ?? '';
+    // A leading 【传言】 is a rumor label. The characters stay in the text; only a
+    // span is added, so a feed or a page without this CSS still reads the marker.
+    const rumor = value.startsWith(RUMOR_MARK);
+    const source = rumor ? value.slice(RUMOR_MARK.length) : value;
+    const parts = source ? splitMarks(source) : null;
+    if (!rumor && !parts) return;
+    const nodes: Node[] = [];
+    if (rumor) {
+      nodes.push({
+        type: 'emphasis',
+        data: { hName: 'span', hProperties: { className: ['rumor'] } },
+        children: [{ type: 'text', value: RUMOR_MARK }],
+      });
+    }
+    if (parts) nodes.push(...parts);
+    else if (source) nodes.push({ type: 'text', value: source });
+    ctx.replaceNode(node, nodes as never);
   },
 };

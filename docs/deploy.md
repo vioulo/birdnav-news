@@ -1,6 +1,6 @@
 # Deploy
 
-This copy is BirdNav 新闻. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Pages settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). Do not set the Pages output directory to `dist/news`.
+This copy is BirdNav News. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Pages settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). Do not set the Pages output directory to `dist/news`.
 
 Gloss builds to static HTML. There is no server runtime, no database and no environment variable you have to set at runtime.
 

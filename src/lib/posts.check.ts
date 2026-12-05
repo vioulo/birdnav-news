@@ -1,7 +1,14 @@
 // pnpm test: word counts and dates.
 import assert from 'node:assert/strict';
 import { assertPostId } from './post-id.ts';
-import { countWords, formatDate, formatYearMonth, readingMinutes, renderMarks } from './text.ts';
+import {
+  countWords,
+  formatDate,
+  formatYearMonth,
+  readingMinutes,
+  renderMarks,
+  renderTitle,
+} from './text.ts';
 
 assert.equal(countWords('One ==two== ++three++ [four](https://x.y/a b).[^1]\n\n[^1]: five'), 5);
 assert.equal(countWords('a\n\n```js\nconst x = 1;\n```\n\nb <!-- hidden words -->'), 2);
@@ -23,5 +30,9 @@ assert.equal(
   'a <mark>b c</mark> and <span class="hand-u">d</span> &lt;i&gt;',
 );
 assert.equal(renderMarks('C++ and i++'), 'C++ and i++');
+assert.equal(renderTitle('普通标题'), '普通标题');
+assert.equal(renderTitle('【传言】某事'), '<span class="rumor">【传言】</span>某事');
+assert.equal(renderTitle('【传言】<b>'), '<span class="rumor">【传言】</span>&lt;b&gt;');
+assert.equal(renderTitle('文中【传言】'), '文中【传言】');
 
 console.log('posts: ok');

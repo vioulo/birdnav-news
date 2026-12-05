@@ -1,6 +1,6 @@
 # Gloss — guide for AI agents
 
-This repository is Gloss customized as BirdNav 新闻 (`https://birdnav.com/news/`). UI copy is Simplified Chinese in `src/config.ts`. Keep the MIT license and the footer credit. The base path is `/news` and the build output is nested at `dist/news` (see `astro.config.mjs` and `README.md`).
+This repository is Gloss customized as BirdNav News (`https://birdnav.com/news/`). Reader-facing copy in `src/config.ts` is Simplified Chinese, except the site name, the header nav, and the short pencil-blue asides (`gloss.introNote`, the 404 handwritten line, and margin-note labels), which are English. Keep the MIT license and the footer credit. The base path is `/news` and the build output is nested at `dist/news` (see `astro.config.mjs` and `README.md`).
 
 Read this before editing the theme. It is the map of edit points: find the file here first, change that file, then run the checks at the bottom.
 
@@ -86,7 +86,7 @@ Computed, and therefore not fields: word count, reading time, year groups, note 
 - Remove the skip link, focus rings, alt text or aria-labels. Breaking at 360px is a bug.
 - Leave a link inside a sentence without an underline. Colour alone fails WCAG 1.4.1.
 - Run `prettier --write` on `pnpm-lock.yaml`. `.prettierignore` holds the line that prevents it.
-- Write the theme's own comments or code docs in any language other than English. Exception: BirdNav's UI strings in `src/config.ts` and the project `README.md` are Simplified Chinese.
+- Write the theme's own comments or code docs in any language other than English. Exception: BirdNav's reader-facing copy in `src/config.ts` and the project `README.md` is Simplified Chinese, except the site name, header nav, and the short pencil-blue asides, which are English.
 
 ## Workflow
 

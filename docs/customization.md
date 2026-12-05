@@ -68,7 +68,7 @@ Run `pnpm check:contrast` after changing a colour. It checks every text colour a
 
 ## Dark mode
 
-The site follows the reader's system setting; the switch in the header cycles system, light and dark and remembers the choice. Set `features.darkMode` to `false` to remove the switch (the system setting still applies).
+The site follows the reader's system setting; the icon button in the header cycles system, light and dark and remembers the choice. The button's accessible name and tooltip are the current setting. Set `features.darkMode` to `false` to remove the switch (the system setting still applies).
 
 ## Fonts
 
@@ -100,4 +100,4 @@ The footer carries one line crediting the theme: `Gloss theme by ondelva`, linki
 
 ## Favicon and default social card
 
-Replace `public/favicon.svg`, `public/favicon.ico` and `public/og-default.png` (1200×630).
+Replace `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png` and `public/og-default.png` (1200×630). This site's icons are the BirdNav mark, linked from the page `<head>` so they resolve under the `/news` base.

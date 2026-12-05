@@ -17,7 +17,9 @@ type Props = ComponentProps<typeof SEO>;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <meta name="generator" content={Astro.generator} />
     {/* Preload the text face, regular for body and bold for titles: both are first-screen text. Geist and Caveat load on use. */}
     <Font
