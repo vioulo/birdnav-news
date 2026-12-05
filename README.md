@@ -139,6 +139,8 @@ pnpm build
 
 用 Workers Builds 把仓库 `vioulo/birdnav-news` 连到一个 Worker。仓库根目录的 `wrangler.jsonc` 声明这是只含静态资源的 Worker：名字 `birdnav-news`，`assets.directory` 是 `./dist`，没有 `main`。有这份配置时，构建不会自动安装 `@astrojs/cloudflare`，也不会用适配器做 prerender。不要加任何适配器。`astro.config.mjs` 保持 `output: 'static'`。
 
+`main` 以外的分支会跑预览命令 `npx wrangler preview`。Wrangler 要求配置里有 `previews` 块，所以 `wrangler.jsonc` 里放了一个空的 `previews`。资源目录和兼容日期仍写在顶层。生产部署命令不变。
+
 在控制台 **Settings → Build** 填：
 
 | 设置 | 值 |

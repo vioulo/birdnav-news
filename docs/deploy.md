@@ -73,6 +73,8 @@ Connect the repository with Workers Builds. There is no output-directory setting
 
 `wrangler.jsonc` is an assets-only Worker: `name` is `birdnav-news`, `assets.directory` is `./dist`, and there is no `main`. That file is what stops Workers Builds from injecting `@astrojs/cloudflare` and prerendering. Do not add the adapter. `output` stays `static`. Leave `SITE_URL` unset so canonical URLs stay on `https://birdnav.com`.
 
+Preview builds (every branch other than `main`) run `npx wrangler preview`. That command requires a `previews` block in `wrangler.jsonc`. The block is empty: assets and compatibility stay at the top level, and `npx wrangler deploy` on `main` is unchanged.
+
 The deployed site is `https://birdnav-news.<account-subdomain>.workers.dev/news/`. `/news/`, `/news/rss.xml` and `/news/feed.json` are files under `dist/news/`. `dist/news/404.html` is the nearest 404 page. See `README.md` for the nginx `proxy_pass`, `Host` and SNI: all three must be that workers.dev host, and `proxy_pass` must not strip `/news`.
 
 ## Vercel
