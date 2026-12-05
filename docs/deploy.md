@@ -1,6 +1,6 @@
 # Deploy
 
-This copy is BirdNav 新闻. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Workers settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). The Worker publishes `./dist` (`wrangler.jsonc`); do not point assets at `dist/news`.
+This copy is BirdNav News. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Workers settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). The Worker publishes `./dist` (`wrangler.jsonc`); do not point assets at `dist/news`.
 
 Gloss builds to static HTML. There is no server runtime, no database and no environment variable you have to set at runtime.
 

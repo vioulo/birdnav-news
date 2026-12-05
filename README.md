@@ -1,4 +1,4 @@
-# BirdNav 新闻
+# BirdNav News
 
 birdnav.com 的新闻页。静态站点，基于 [Gloss](https://astro.build/themes/details/gloss/)（源码 [ondelva/astro-theme-gloss](https://github.com/ondelva/astro-theme-gloss)，MIT，见 `LICENSE`）。页脚保留主题署名。站点语言是简体中文。
 
@@ -59,31 +59,28 @@ src/content/posts/YYYY-MM-DD-slug.md
 ```md
 ---
 title: "2026-12-05 摘要"
-description: "一句话说明今天这三条在说什么。"
+description: "一句话说明今天这几条在说什么。"
 date: 2026-12-05
 tags:
   - AI
-  - Polymarket
 type: digest
 note: "每天一篇"
 ---
 
 开场一段。需要旁注时用 Markdown 脚注。[^src]
 
-## AI / 新技术
+## 新闻
 
-- 一条动态，并写上来源。（来源：[出处名称](https://example.com/ai)）
+- 一条动态，并写上来源。（来源：[出处名称](https://example.com/news)）
 
-## 技术传闻与预测
+## 传闻
 
-- 一条传闻。写明它还没被证实。（来源：[出处名称](https://example.com/rumor)）
-
-## Polymarket
-
-- 一个市场的问题原文和链接。（来源：[出处名称](https://example.com/polymarket)）
+- 【传言】一条尚未证实的消息，并写上来源。（来源：[出处名称](https://example.com/rumor)）
 
 [^src]: 脚注会出现在页边。短注用手写体，很长的注会改成小号印刷体。
 ```
+
+传闻写在条目前，用 `【传言】` 起头。这是正文里的文字，不是 frontmatter 字段；没有样式时也照常显示。
 
 长文把 `type` 写成 `article`，正文自定结构。正文里的站内链接要自己带 `/news`，例如 `/news/posts/2026-12-04-sample-digest/`。以 `/` 开头但没有 `/news` 的地址不会自动补前缀。
 
@@ -103,7 +100,7 @@ JSON 里每条除了标准字段，还有扩展字段 `type`（`digest` 或 `art
 ```json
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": "BirdNav 新闻",
+  "title": "BirdNav News",
   "home_page_url": "https://birdnav.com/news/",
   "feed_url": "https://birdnav.com/news/feed.json",
   "language": "zh-CN",

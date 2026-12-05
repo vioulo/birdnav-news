@@ -24,8 +24,8 @@ Second mention[^b] and a missing one[^zz].
 const html = render(doc);
 
 // Numbered by first reference, not by label.
-assert.match(html, /id="ref-b"><a href="#note-b" aria-label="注 1">1</);
-assert.match(html, /<a href="#note-a" aria-label="注 2">2</);
+assert.match(html, /id="ref-b"><a href="#note-b" aria-label="Note 1">1</);
+assert.match(html, /<a href="#note-a" aria-label="Note 2">2</);
 // Each note sits right after the block that first references it.
 assert.match(html, /text\.<sup[^]*?<\/p>\s*<p class="gloss-note is-long" id="note-b" role="note">/);
 assert.match(
@@ -39,6 +39,18 @@ assert.match(html, /missing one\[\^zz\]/);
 // Marks.
 assert.match(html, /<mark>marked<\/mark>/);
 assert.match(html, /<span class="hand-u">drawn<\/span>/);
+// A leading 【传言】 is wrapped; the same characters mid-sentence are left alone.
+const rumor = render(
+  '- 【传言】一条传闻\n\n- 【传言】[链接](https://example.com)\n\n文中【传言】不标记。\n\n【传言】==未证实==\n',
+);
+assert.match(rumor, /<span class="rumor">【传言】<\/span>一条传闻/);
+assert.match(
+  rumor,
+  /<span class="rumor">【传言】<\/span><a href="https:\/\/example.com">链接<\/a>/,
+);
+assert.match(rumor, /文中【传言】不标记/);
+assert.match(rumor, /<span class="rumor">【传言】<\/span><mark>未证实<\/mark>/);
+assert.doesNotMatch(rumor, /不标记<\/span>/);
 // A caption is a paragraph wholly in emphasis after an image; one emphasised word is not.
 const pics = render('![a](x.jpg)\n\n*Caption.*\n\n![b](y.jpg)\n\nThis was *not* it.\n');
 assert.match(pics, /<p class="gloss-caption"><em>Caption\.<\/em><\/p>/);

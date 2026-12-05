@@ -96,6 +96,8 @@ A quote whose last paragraph starts with an em dash gets that paragraph set as i
 
 Task lists (`- [x] done`, `- [ ] not yet`) get a pencilled box, ticked by hand. Ordinary lists, tables, code blocks and `###` subheadings are styled too.
 
+A rumor starts with the characters `【传言】` at the beginning of a title or a paragraph (a list item's text counts). They are ordinary text, not a frontmatter field, so a feed or a page without the stylesheet still shows them. The theme wraps that prefix in `<span class="rumor">` and draws it a little quieter.
+
 ## Pages
 
 `src/pages/about.md` is an ordinary Markdown page with `layout: ../layouts/Page.astro` in its frontmatter. Footnotes become margin notes there too. Copy it for any other page (`colophon.md`, `uses.md`) and link it from `nav.header` in `src/config.ts`.

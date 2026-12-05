@@ -2,6 +2,7 @@
 // One row per post: date column, title, reading time, and the post's handwritten note.
 // Home and archive share it; the archive groups by year, so it shows the month only.
 import { formatYearMonth, postPath, type Post } from '../../lib/posts';
+import { renderTitle } from '../../lib/text';
 import { site, ui } from '../../config';
 
 interface Props {
@@ -22,9 +23,11 @@ const month = new Intl.DateTimeFormat(site.locale, { month: 'short', timeZone: '
         {monthOnly ? month.format(post.data.date) : formatYearMonth(post.data.date)}
       </time>
       <div class="min-w-0">
-        <a href={postPath(post)} class="text-lg leading-snug no-underline hover:underline">
-          {post.data.title}
-        </a>
+        <a
+          href={postPath(post)}
+          class="text-lg leading-snug no-underline hover:underline"
+          set:html={renderTitle(post.data.title)}
+        />
         <span class="font-ui text-muted mt-0.5 block text-xs">{ui.postType[post.data.type]}</span>
       </div>
       <span class="font-ui text-muted text-sm tabular-nums">{ui.minutes(post.minutes)}</span>

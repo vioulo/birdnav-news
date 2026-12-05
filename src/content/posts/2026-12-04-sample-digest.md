@@ -6,21 +6,17 @@ tags:
   - 示例
   - 占位
 type: digest
-note: "占位，不是新闻"
+note: "Placeholder, not news"
 ---
 
-这是一篇**示例**。下面每一条都是占位句子，==不是已经发生的新闻==，也不要当成传闻或市场数据。[^note]
+这是一篇**示例**。下面每一条都是占位句子，==不是已经发生的新闻==。[^note]
 
-## AI / 新技术
+## 新闻
 
-- 占位：这里会写一条人工智能或新技术动态，并附上来源。（来源：[示例链接](https://example.com/ai)）
+- 占位：这里会写一条新闻，并附上来源。（来源：[示例链接](https://example.com/news)）
 
-## 技术传闻与预测
+## 传闻
 
-- 占位：这里会写一条尚未证实的传闻或预测，并标明它只是传闻。（来源：[示例链接](https://example.com/rumor)）
+- 【传言】占位：这里会写一条尚未证实的传闻。（来源：[示例链接](https://example.com/rumor)）
 
-## Polymarket
-
-- 占位：这里会写一个预测市场的问题原文和链接，不编造赔率或结果。（来源：[示例链接](https://example.com/polymarket)）
-
-[^note]: 页边这条也是占位。正式摘要的标题里不会出现「示例」。
+[^note]: This margin note is a placeholder. A real digest will not put 「示例」 in the title.

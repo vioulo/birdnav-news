@@ -81,6 +81,16 @@ mark {
   color: var(--primary);
 }
 
+/* Leading 【传言】 on a title or a news item. The characters stay visible;
+   the span only quiets them so the marker reads as a label. */
+.rumor {
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+  margin-inline-end: 0.35em;
+}
+
 /* ---------- Article body ---------- */
 
 .gloss-body {

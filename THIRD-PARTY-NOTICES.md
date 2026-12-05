@@ -13,7 +13,9 @@ Update this file whenever an asset is added or removed.
 The faces are served by the Astro fontsource provider at build time (`fonts` in
 `astro.config.mjs`), latin subset.
 
-The favicon and the pencil underline are drawn for this theme.
+The pencil underline is drawn for this theme. The favicon (`public/favicon.ico`,
+`public/favicon.png`) is the icon linked from https://birdnav.com/.
+`public/apple-touch-icon.png` is the same mark, resized from that site's logo.
 
 Chinese text is not a bundled webfont. Pages use the system CJK faces named in
 `astro.config.mjs` (Songti SC, PingFang SC, Microsoft YaHei, Noto, Source Han, and

@@ -1,8 +1,7 @@
 // src/config.ts — single entry point for site settings. Everything site-specific lives here; never hardcode in components.
 export const site = {
-  name: 'BirdNav 新闻',
-  description:
-    'BirdNav 的新闻页：人工智能与新技术、科技传闻与预测，以及值得一看的 Polymarket 市场。',
+  name: 'BirdNav News',
+  description: 'BirdNav News，分享每日新鲜事。',
   url: 'https://birdnav.com',
   locale: 'zh-CN', // BCP 47. Also the language of dates and numbers.
   author: 'BirdNav',
@@ -11,8 +10,8 @@ export const site = {
 
 export const nav = {
   header: [
-    { label: '全部', href: '/posts/' },
-    { label: '关于', href: '/about/' },
+    { label: 'All', href: '/posts/' },
+    { label: 'About', href: '/about/' },
   ],
 } as const;
 
@@ -27,9 +26,10 @@ export const gloss = {
   // Footnotes ([^1]) as handwritten notes in the margin. false: an ordinary footnote list.
   marginNotes: true,
   // Home page opening line. ==text== highlights, ++text++ draws an underline.
-  intro: '人工智能、新技术，以及 ==还没写成定论的事==。',
+  intro: '分享每日新鲜事',
   // One handwritten line under it. Empty string to leave it out.
-  introNote: '每天一篇摘要',
+  // Pencil-blue asides are English; the opening line above stays Chinese.
+  introNote: 'One digest a day',
   homePosts: 20,
 };
 
@@ -67,7 +67,7 @@ export const ui = {
   moreEssays: '更多文章',
   earlier: '更早',
   later: '较新',
-  note: (number: number) => `注 ${number}`,
+  note: (number: number) => `Note ${number}`,
   postType: {
     digest: '每日摘要',
     article: '文章',
@@ -75,7 +75,7 @@ export const ui = {
   notFound: {
     title: '找不到这一页',
     text: '这个地址没有页面。它可能被移动了，也可能从未存在。',
-    hand: '去文章列表看看',
+    hand: 'See all posts',
     allEssays: '全部文章',
     home: '首页',
   },

@@ -40,6 +40,18 @@ const escape = (s: string) =>
     (c) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot', "'": '#39' }[c]};`,
   );
 
+/** Leading marker authors put on a rumor. Not a frontmatter field. */
+export const RUMOR_MARK = '【传言】';
+
+/**
+ * Escape a title for HTML. A leading rumor marker is wrapped so the theme can
+ * style it; the characters themselves are unchanged and still read as text.
+ */
+export const renderTitle = (title: string): string => {
+  if (!title.startsWith(RUMOR_MARK)) return escape(title);
+  return `<span class="rumor">${escape(RUMOR_MARK)}</span>${escape(title.slice(RUMOR_MARK.length))}`;
+};
+
 /** A config string with ==highlight== and ++underline++ as HTML, everything else escaped. */
 export const renderMarks = (text: string): string =>
   escape(text).replace(/(==|\+\+)(?=\S)(.+?)(?<=\S)\1/g, (_, mark: string, inner: string) =>

@@ -6,6 +6,7 @@ import GlossBody from '../../components/gloss/GlossBody.astro';
 import { seo, site, ui } from '../../config';
 import { absoluteUrl } from '../../lib/paths';
 import { formatDate, getPosts, postPath, type Post } from '../../lib/posts';
+import { renderTitle } from '../../lib/text';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -51,7 +52,10 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
   {remarkPluginFrontmatter.hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
   <article class="page pt-14 sm:pt-20">
     <header class="max-w-content mb-10">
-      <h1 class="text-[clamp(2rem,5vw,2.75rem)] leading-[1.1] font-bold tracking-tight">{title}</h1>
+      <h1
+        class="text-[clamp(2rem,5vw,2.75rem)] leading-[1.1] font-bold tracking-tight"
+        set:html={renderTitle(title)}
+      />
       <p class="text-muted mt-3 text-xl italic">{description}</p>
       <p class="font-ui text-muted mt-5 text-sm tabular-nums">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
