@@ -85,8 +85,9 @@ export default defineConfig({
   site: process.env.SITE_URL ?? site.url,
   // The blog is served at birdnav.com/news/. Every link, asset, and feed URL is prefixed.
   base: '/news',
-  // Nest the files under dist/news. Cloudflare Pages publishes `dist`, so /news/ on
-  // <project>.pages.dev is the same path nginx forwards unchanged. Do not publish `dist/news`.
+  // Nest the files under dist/news. The Worker publishes `dist` (wrangler.jsonc
+  // assets.directory), so /news/ on the workers.dev host is the same path nginx
+  // forwards unchanged. Do not publish `dist/news`.
   outDir: './dist/news',
   output: 'static',
   // Leave rss.xml and feed.json alone. `always` would redirect those URLs to a trailing slash.

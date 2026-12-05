@@ -1,16 +1,17 @@
 // After `astro build`, the site lives in dist/news because `base` is /news and
-// `outDir` is dist/news. Cloudflare Pages publishes `dist`, so the project root
-// would otherwise be empty. Send that root to /news/.
+// `outDir` is dist/news. The Worker publishes `dist` (wrangler.jsonc), so the
+// project root would otherwise be empty. Send that root to /news/.
 import { existsSync, writeFileSync } from 'node:fs';
 
 const nested = new URL('../dist/news/index.html', import.meta.url);
 if (!existsSync(nested)) {
-  console.error('Expected dist/news/index.html. Keep outDir at dist/news so Pages serves /news/.');
+  console.error('Expected dist/news/index.html. Keep outDir at dist/news so /news/ resolves.');
   process.exit(1);
 }
 
 writeFileSync(new URL('../dist/_redirects', import.meta.url), '/ /news/ 301\n');
-// Pages serves unknown extensions as octet-stream or a generic type. Pin the feeds.
+// Workers static assets read this _headers file. Pin the feeds so .xml/.json
+// are not served as a generic type.
 writeFileSync(
   new URL('../dist/_headers', import.meta.url),
   `/news/rss.xml

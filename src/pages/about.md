@@ -10,4 +10,4 @@ description: BirdNav 新闻是 birdnav.com/news 上的静态新闻页，刊登�
 
 可以用 [RSS](/news/rss.xml) 或 [JSON](/news/feed.json) 订阅。JSON 里每条都有 `type`：`digest` 是每日摘要，`article` 是长文。
 
-[^where]: 页面在 Cloudflare Pages 上生成，再由 BirdNav 自己的服务器转到 /news/。
+[^where]: 页面在 Cloudflare Workers 上以静态文件发布，再由 BirdNav 自己的服务器转到 /news/。
