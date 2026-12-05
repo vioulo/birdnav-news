@@ -1,6 +1,6 @@
 # Deploy
 
-This copy is BirdNav 新闻. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Pages settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). Do not set the Pages output directory to `dist/news`.
+This copy is BirdNav 新闻. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Workers settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). The Worker publishes `./dist` (`wrangler.jsonc`); do not point assets at `dist/news`.
 
 Gloss builds to static HTML. There is no server runtime, no database and no environment variable you have to set at runtime.
 
@@ -59,9 +59,21 @@ git push -u origin main
 
 Drafts (`draft: true`) are left out of the built site but stay in the repository. Keep the repository private if a draft must not be seen.
 
-## Cloudflare Workers / Pages
+## Cloudflare Workers
 
-Connect the repository, framework preset **Astro**. Build command `pnpm build`, output directory `dist` (not `dist/news`). Node.js 22.12 or newer (`NODE_VERSION=22`). Leave `SITE_URL` unset so canonical URLs stay on `https://birdnav.com`. The Pages hostname serves the blog at `/news/`. See `README.md` for the nginx proxy that forwards `birdnav.com/news/` without stripping the prefix.
+Connect the repository with Workers Builds. There is no output-directory setting and no framework adapter.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| Build variable | `NODE_VERSION` = `22` |
+
+`wrangler.jsonc` is an assets-only Worker: `name` is `birdnav-news`, `assets.directory` is `./dist`, and there is no `main`. That file is what stops Workers Builds from injecting `@astrojs/cloudflare` and prerendering. Do not add the adapter. `output` stays `static`. Leave `SITE_URL` unset so canonical URLs stay on `https://birdnav.com`.
+
+The deployed site is `https://birdnav-news.<account-subdomain>.workers.dev/news/`. `/news/`, `/news/rss.xml` and `/news/feed.json` are files under `dist/news/`. `dist/news/404.html` is the nearest 404 page. See `README.md` for the nginx `proxy_pass`, `Host` and SNI: all three must be that workers.dev host, and `proxy_pass` must not strip `/news`.
 
 ## Vercel
 
