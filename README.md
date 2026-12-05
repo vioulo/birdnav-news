@@ -2,7 +2,7 @@
 
 birdnav.com 的新闻页。静态站点，基于 [Gloss](https://astro.build/themes/details/gloss/)（源码 [ondelva/astro-theme-gloss](https://github.com/ondelva/astro-theme-gloss)，MIT，见 `LICENSE`）。页脚保留主题署名。站点语言是简体中文。
 
-构建结果放到 Cloudflare Pages，再由 BirdNav 自己的 nginx 反代到 `https://birdnav.com/news/`。主站仓库 `vioulo/birdnav` 不用改。
+构建结果放到 Cloudflare Workers（只发静态资源，没有适配器，也没有 SSR），再由 BirdNav 自己的 nginx 反代到 `https://birdnav.com/news/`。主站仓库 `vioulo/birdnav` 不用改。
 
 ## 本地开发
 
@@ -129,44 +129,47 @@ pnpm build
 
 `astro build` 是静态输出（`output: 'static'`），没有服务端运行时。产物在 `dist/news/`（首页是 `dist/news/index.html`，样式在 `dist/news/_astro/`）。构建结束时会额外写：
 
-- `dist/_redirects`：把 Pages 项目的根路径 `/` 转到 `/news/`
+- `dist/_redirects`：把站点根路径 `/` 转到 `/news/`（301）。Workers 静态资源会读这个文件
 - `dist/_headers`：给 RSS 和 JSON 标上正确的 Content-Type
 - `dist/index.html`：同样的跳转，给不读 `_redirects` 的预览用
 
 检查产物时，HTML 里的样式、脚本、首页和 feed 链接都应该以 `/news/` 开头。
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-在 Cloudflare 控制台新建 Pages 项目，连到 `vioulo/birdnav-news`。
+用 Workers Builds 把仓库 `vioulo/birdnav-news` 连到一个 Worker。仓库根目录的 `wrangler.jsonc` 声明这是只含静态资源的 Worker：名字 `birdnav-news`，`assets.directory` 是 `./dist`，没有 `main`。有这份配置时，构建不会自动安装 `@astrojs/cloudflare`，也不会用适配器做 prerender。不要加任何适配器。`astro.config.mjs` 保持 `output: 'static'`。
+
+在控制台 **Settings → Build** 填：
 
 | 设置 | 值 |
 | --- | --- |
 | 生产分支 | `main` |
-| 框架预设 | Astro，然后按下面两行改掉预设里的命令和目录 |
 | 构建命令 | `pnpm build` |
-| 构建输出目录 | `dist` |
+| 部署命令 | `npx wrangler deploy` |
 | 根目录 | `/` |
-| Node.js | `22`（环境变量 `NODE_VERSION=22`；需要 22.12 或更新） |
+| 构建变量 | `NODE_VERSION` = `22` |
 
-不要把输出目录设成 `dist/news`。Pages 把输出目录的内容挂在域名根上。输出目录是 `dist` 时，`dist/news/index.html` 才会出现在 `https://<project>.pages.dev/news/`。如果输出目录设成 `dist/news`，文件会跑到网站根上，而 HTML 里的链接仍指向 `/news/`，样式会全部 404。
+Workers 没有 Pages 那种「构建输出目录」。资源从哪来只看 `wrangler.jsonc` 的 `assets.directory`（`./dist`）。不要改成 `dist/news`：`dist/news/index.html` 才会出现在 `https://birdnav-news.<account-subdomain>.workers.dev/news/`。改成 `dist/news` 的话，文件会跑到网站根上，而 HTML 里的链接仍指向 `/news/`，样式会全部 404。
+
+`/news/`、`/news/rss.xml`、`/news/feed.json` 分别对应 `dist/news/index.html`、`dist/news/rss.xml`、`dist/news/feed.json`。找不到的路径用最近的 `404.html`（构建产物是 `dist/news/404.html`）。
 
 不要设置 `SITE_URL`。不设的时候，规范链接、sitemap 和 feed 都用 `https://birdnav.com`。如果一定要设，只写源站 `https://birdnav.com`，不要带 `/news`。
 
-pnpm 版本写在 `package.json` 的 `packageManager` 里（10.34.5），旁边有 `pnpm-lock.yaml`。Pages 看到锁文件会用 pnpm 安装，构建命令本身不要再跑一遍 install。如果安装步骤找不到 pnpm，加环境变量 `PNPM_VERSION=10.34.5`。
+pnpm 版本写在 `package.json` 的 `packageManager` 里（10.34.5），旁边有 `pnpm-lock.yaml`。构建命令本身不要再跑一遍 install。`wrangler` 是 devDependency，`npx wrangler deploy` 用的是锁文件里的版本。如果安装步骤找不到 pnpm，加环境变量 `PNPM_VERSION=10.34.5`。
 
-部署完成后先打开 `https://<project>.pages.dev/news/`，确认示例文章、`/news/rss.xml` 和 `/news/feed.json`。`<project>` 是 Pages 分配的子域，创建项目之后才能知道。
+部署完成后先打开 `https://birdnav-news.<account-subdomain>.workers.dev/news/`，确认示例文章、`/news/rss.xml` 和 `/news/feed.json`。`<account-subdomain>` 是这个 Cloudflare 账号的 workers.dev 子域。
 
-不要把 `birdnav.com` 加进这个 Pages 项目的自定义域。主域名已经指到现有源站，绑上去会和主站抢整个主机名。新闻页只通过下面的 nginx 反代进来。
+不要把 `birdnav.com` 绑成这个 Worker 的自定义域。主域名已经指到现有源站，绑上去会和主站抢整个主机名。新闻页只通过下面的 nginx 反代进来。
 
 ## `/news` 怎么对应
 
-Astro 的 `base: '/news'` 会把页面、样式、脚本、RSS、JSON、sitemap 的 URL 都写成 `/news/...`。这些 URL 在 birdnav.com 和 `*.pages.dev` 上必须指向同一条路径，所以构建时把文件放进 `dist/news/`，而不是放进 `dist/` 再在 nginx 里剥掉前缀。
+Astro 的 `base: '/news'` 会把页面、样式、脚本、RSS、JSON、sitemap 的 URL 都写成 `/news/...`。这些 URL 在 birdnav.com 和 `*.workers.dev` 上必须指向同一条路径，所以构建时把文件放进 `dist/news/`，而不是放进 `dist/` 再在 nginx 里剥掉前缀。
 
-因此 nginx **原样转发** `/news/...`，不要在 `proxy_pass` 末尾加斜杠。末尾斜杠会把 `/news` 从路径里拿掉，Pages 上就找不到文件了。
+因此 nginx **原样转发** `/news/...`，不要在 `proxy_pass` 末尾加斜杠。末尾斜杠会把 `/news` 从路径里拿掉，Worker 上就找不到文件了。
 
-`Host` 和 TLS 的 SNI 都必须是 `<project>.pages.dev`。证书签的是这个名字，Pages 也靠它认项目。如果 `Host` 仍是 `birdnav.com`，Pages 会找不到站点。
+`Host` 和 TLS 的 SNI 都必须是 `birdnav-news.<account-subdomain>.workers.dev`。证书签的是这个名字，Worker 也靠它认站点。如果 `Host` 仍是 `birdnav.com`，Worker 会找不到站点。
 
-把下面这段放进 birdnav.com 现有的 `server { }`，和原来的 `location /` 并列。把两处 `<project>.pages.dev` 换成真实主机名。
+把下面这段放进 birdnav.com 现有的 `server { }`，和原来的 `location /` 并列。把 `<account-subdomain>` 换成账号的 workers.dev 子域。
 
 ```nginx
 # 无尾斜杠时先补上，否则进不了下面的 location。
@@ -174,13 +177,13 @@ location = /news {
     return 301 /news/;
 }
 
-# 路径原样转到 Pages。proxy_pass 不要写路径、不要加尾斜杠。
+# 路径原样转到 Worker。proxy_pass 不要写路径、不要加尾斜杠。
 location /news/ {
-    proxy_pass https://<project>.pages.dev;
+    proxy_pass https://birdnav-news.<account-subdomain>.workers.dev;
     proxy_http_version 1.1;
     proxy_ssl_server_name on;
-    proxy_ssl_name <project>.pages.dev;
-    proxy_set_header Host <project>.pages.dev;
+    proxy_ssl_name birdnav-news.<account-subdomain>.workers.dev;
+    proxy_set_header Host birdnav-news.<account-subdomain>.workers.dev;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
@@ -191,8 +194,8 @@ location /news/ {
 不要写成这样：
 
 ```nginx
-proxy_pass https://<project>.pages.dev/;  # 尾斜杠会剥掉 /news
-proxy_set_header Host $host;               # Host 会变成 birdnav.com
+proxy_pass https://birdnav-news.<account-subdomain>.workers.dev/;  # 尾斜杠会剥掉 /news
+proxy_set_header Host $host;                                       # Host 会变成 birdnav.com
 ```
 
 改完后 `nginx -t`，再 reload。然后看这四个地址：
@@ -205,11 +208,11 @@ proxy_set_header Host $host;               # Host 会变成 birdnav.com
 ## 上线时要自己做的事
 
 1. 合并这个改动。
-2. 在 Cloudflare Pages 建项目并连上本仓库，按上面的表填构建命令、输出目录和 Node 版本。
-3. 打开 `https://<project>.pages.dev/news/`，确认示例页和两个 feed。
-4. 把 nginx 片段里的 `<project>` 换成上一步的主机名，放进 birdnav.com 的 server，reload。
-5. 不要给这个 Pages 项目绑定 `birdnav.com`。
-6. 每天的摘要：新增 `src/content/posts/YYYY-MM-DD-slug.md`，推到 `main`。Pages 会自己重建。
+2. 在 Cloudflare Workers Builds 建项目并连上本仓库，按上面的表填构建命令、部署命令和 `NODE_VERSION=22`。
+3. 打开 `https://birdnav-news.<account-subdomain>.workers.dev/news/`，确认示例页和两个 feed。
+4. 把 nginx 片段里的 `<account-subdomain>` 换成上一步的子域，放进 birdnav.com 的 server，reload。
+5. 不要给这个 Worker 绑定 `birdnav.com`。
+6. 每天的摘要：新增 `src/content/posts/YYYY-MM-DD-slug.md`，推到 `main`。Workers Builds 会自己重建。
 7. 正式稿开始之后，把示例文设成 `draft: true` 或删除。
 
 ## 主题

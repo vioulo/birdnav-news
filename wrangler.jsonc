@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "birdnav-news",
+  // Assets only. No `main` and no adapter: Workers Builds must not inject
+  // @astrojs/cloudflare or prerender this static site.
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    // `pnpm build` writes the site to dist/news plus a root redirect.
+    // Publishing dist (not dist/news) keeps /news/, /news/rss.xml and /news/feed.json.
+    "directory": "./dist",
+    // src/pages/404.astro builds to dist/news/404.html. Misses serve the nearest 404.html.
+    "not_found_handling": "404-page",
+    // /news redirects to /news/ (dist/news/index.html). rss.xml and feed.json are files, not HTML.
+    "html_handling": "auto-trailing-slash"
+  }
+}
