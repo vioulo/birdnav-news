@@ -18,8 +18,9 @@ const current = (href: string) => {
   <a href={withBase('/')} class="text-xl leading-none font-bold italic no-underline">
     {site.name}
   </a>
-  {/* Nav and toggle wrap as one group, so the toggle never drops to a line of its own */}
-  <div class="font-ui text-muted ms-auto flex items-baseline gap-x-5 text-sm">
+  {/* Nav and toggle wrap as one group, so the toggle never drops to a line of its own.
+      items-center keeps the icon on the same midline as the menu text. */}
+  <div class="font-ui text-muted ms-auto flex items-center gap-x-5 text-sm">
     <nav aria-label={ui.mainNav}>
       <ul class="flex flex-wrap gap-x-5">
         {nav.header.map(({ label, href }) => (
