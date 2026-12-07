@@ -1,98 +1,91 @@
-# Deploy
-
-This copy is BirdNav News. It builds a static site with `base: '/news'` and writes files to `dist/news/`, so a host that publishes `dist` serves the blog at `/news/`. Cloudflare Workers settings, the nginx reverse proxy, and the post frontmatter contract are in the root `README.md` (Simplified Chinese). The Worker publishes `./dist` (`wrangler.jsonc`); do not point assets at `dist/news`.
-
-Gloss builds to static HTML. There is no server runtime, no database and no environment variable you have to set at runtime.
-
-## Before you deploy
-
-- Set `site.url` in `src/config.ts` to your production URL. Canonical links, the feed, the sitemap, `robots.txt` and the social cards print absolute URLs from it, and the default is `https://example.com`.
-- Replace the demo posts in `src/content/posts/` with yours, or set them to `draft: true`. Replace `src/pages/about.md`.
-
-## Requirements
-
-- Node.js 22.12 or newer (`.nvmrc` says `22`).
-- pnpm. `package.json` pins the exact version in `packageManager`; pnpm 10+ and Corepack switch to it on their own. To install that version yourself:
-
-```sh
-npm i -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
-```
-
-## Build
-
-```sh
-pnpm install
-pnpm build
-```
-
-`pnpm build` writes `dist/`.
-
-`pnpm preview` serves `dist/` locally, the way a host will.
-
-`SITE_URL` overrides `site.url` at build time, which is what a staging deploy wants:
-
-```sh
-SITE_URL=https://staging.example.com pnpm build
-```
-
-## Your own repository
-
-Hosts build from a Git repository you own. The Deploy buttons in the README make one for you; otherwise push your own copy first.
-
-If you cloned the theme, keep it as `upstream` so you can pull later releases:
-
-```sh
-git remote rename origin upstream
-git remote add origin https://github.com/<you>/<your-site>.git
-git push -u origin main
-```
-
-If you started from a zip:
-
-```sh
-git init -b main
-git add -A
-git commit -m "Start from Gloss"
-git remote add origin https://github.com/<you>/<your-site>.git
-git push -u origin main
-```
-
-Drafts (`draft: true`) are left out of the built site but stay in the repository. Keep the repository private if a draft must not be seen.
+# 部署
 
 ## Cloudflare Workers
 
-Connect the repository with Workers Builds. There is no output-directory setting and no framework adapter.
+在 Workers Builds 中连接 `vioulo/birdnav-news`，设置：
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Build command | `pnpm build` |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | `/` |
-| Build variable | `NODE_VERSION` = `22` |
+| 设置     | 值                    |
+| -------- | --------------------- |
+| 生产分支 | `main`                |
+| 构建命令 | `pnpm build`          |
+| 部署命令 | `npx wrangler deploy` |
+| 根目录   | `/`                   |
+| 构建变量 | `NODE_VERSION=22`     |
 
-`wrangler.jsonc` is an assets-only Worker: `name` is `birdnav-news`, `assets.directory` is `./dist`, and there is no `main`. That file is what stops Workers Builds from injecting `@astrojs/cloudflare` and prerendering. Do not add the adapter. `output` stays `static`. Leave `SITE_URL` unset so canonical URLs stay on `https://birdnav.com`.
+使用仓库的 `wrangler.jsonc`，发布目录保持 `./dist`，不添加框架适配器。保留 `previews` 配置供非生产分支预览使用。`SITE_URL` 留空；如果安装时找不到 pnpm，增加 `PNPM_VERSION=10.34.5`。
 
-Preview builds (every branch other than `main`) run `npx wrangler preview`. That command requires a `previews` block in `wrangler.jsonc`. The block is empty: assets and compatibility stay at the top level, and `npx wrangler deploy` on `main` is unchanged.
+部署后访问 `https://birdnav-news.<account-subdomain>.workers.dev/news/` 确认页面。后续推送到 `main` 自动部署。`birdnav.com` 保持现有主站配置，通过下面的 nginx 代理接入。
 
-The deployed site is `https://birdnav-news.<account-subdomain>.workers.dev/news/`. `/news/`, `/news/rss.xml` and `/news/feed.json` are files under `dist/news/`. `dist/news/404.html` is the nearest 404 page. See `README.md` for the nginx `proxy_pass`, `Host` and SNI: all three must be that workers.dev host, and `proxy_pass` must not strip `/news`.
+## nginx 代理
 
-## Vercel
+将所有 `<account-subdomain>` 替换为实际 Workers 子域。在 `http { }` 内、`server { }` 外添加连接池：
 
-Import the repository. Astro is detected: build `pnpm build`, output `dist`. A new project is private by default and answers with an SSO redirect until you attach a domain or make it public in the project settings.
+```nginx
+upstream birdnav_news {
+    server birdnav-news.<account-subdomain>.workers.dev:443;
+    keepalive 16;
+}
+```
 
-## Netlify
+在 birdnav.com 的 `server { }` 中添加或替换新闻路径配置：
 
-Import the repository. Build `pnpm build`, publish `dist`. Netlify reads `pnpm-workspace.yaml` and offers a monorepo build command; the default works as it stands.
+```nginx
+location = /news {
+    return 301 /news/;
+}
 
-## GitHub Pages
+location /news/ {
+    proxy_pass https://birdnav_news;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name birdnav-news.<account-subdomain>.workers.dev;
+    proxy_set_header Host birdnav-news.<account-subdomain>.workers.dev;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host $host;
+}
+```
 
-A project site is served from `/<repo>/`, so set `base: '/<repo>/'` in `astro.config.mjs` as well as `site.url`; a custom domain needs neither. Build with the same commands in an action and publish `dist`.
+`proxy_pass` 不加尾斜杠，保留 `/news/` 路径；`Host` 和 SNI 使用 Workers 主机名。保留源站 `Cache-Control`，移除新闻路径上对它的额外覆盖。
 
-## CI
+```sh
+sudo nginx -t && sudo systemctl reload nginx
+```
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: `pnpm check`, `pnpm lint`, `pnpm check:contrast`, `pnpm test`, `pnpm build`, then Lighthouse and a link check over the built site.
+## 页面缓存
 
-The Lighthouse thresholds and pages are in `lighthouserc.cjs`: mobile, 95 or better on all four categories. The page list filters itself against `dist/`, so deleting a demo post drops it from the run instead of failing it; add your own pages as you write them. The link check walks internal links only.
+可见的站内导航和帖子链接自动预取 HTML。Workers 读取构建生成的 `dist/_headers`：
 
-`pnpm test` checks the margin-note and mark plugins and the word counts. If you edit `src/lib/gloss-plugin.ts`, it is the quickest way to know the notes still land in the right place.
+| 内容                                        | 缓存策略                              |
+| ------------------------------------------- | ------------------------------------- |
+| HTML 页面                                   | `public, max-age=60`                  |
+| `/news/_astro/*` 中带哈希的 CSS、JS、字体等 | `public, max-age=31536000, immutable` |
+| Feed、404                                   | 保持平台默认策略                      |
+
+在 Cloudflare 的 **birdnav.com → Caching → Cache Rules** 新建规则，点击 **编辑表达式**，粘贴：
+
+```text
+(http.host eq "birdnav.com" and http.request.method in {"GET" "HEAD"} and http.request.uri.query eq "" and (http.request.uri.path eq "/news/" or starts_with(http.request.uri.path, "/news/posts/") or http.request.uri.path eq "/news/about/"))
+```
+
+设置并保存：
+
+- Cache eligibility：**Eligible for cache**。
+- Edge TTL：**Use cache-control header if present, bypass cache if not**。
+- Browser TTL：**Respect origin**。
+- 若其他规则会绕过该路径缓存，调整顺序，确保本规则生效。
+
+连续请求几次验证：
+
+```sh
+curl -sS -D - -o /dev/null https://birdnav.com/news/
+curl -sS -D - -o /dev/null https://birdnav.com/news/posts/
+curl -sS -D - -o /dev/null https://birdnav.com/news/rss.xml
+curl -sS -D - -o /dev/null https://birdnav.com/news/feed.json
+```
+
+HTML 应返回 `Cache-Control: public, max-age=60`，预热后预期出现 `CF-Cache-Status: HIT`。RSS 和 JSON Feed 应分别返回 `application/rss+xml`、`application/feed+json`。
+
+内容更新可能延迟约一分钟。需要立即更新时，在 **Caching → Configuration → Purge Cache → Custom Purge** 清除受影响的首页、归档和文章 URL；浏览器已缓存的页面需强制刷新。

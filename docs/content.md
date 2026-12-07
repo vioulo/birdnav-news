@@ -19,7 +19,7 @@ remembering.[^1] The habit faded when paper got cheap.
 [^1]: Locke published a method for indexing one in 1685.
 ```
 
-Save it as `src/content/posts/YYYY-MM-DD-slug.md` (lowercase ASCII slug). It appears at `/news/posts/YYYY-MM-DD-slug/`, on the home page, in the archive, and in the RSS and JSON feeds. The date in the filename must match `date`. The exact contract for this site, including `type`, is in the root `README.md`. Unknown frontmatter keys fail the build.
+Save it as `src/content/posts/YYYY-MM-DD-slug.md` (lowercase ASCII slug). It appears at `/news/posts/YYYY-MM-DD-slug/`, on the home page, in the archive, and in the RSS and JSON feeds. The date in the filename must match `date`. The exact contract for this site, including `type`, is in [文章写作](writing.md). Unknown frontmatter keys fail the build.
 
 ## Fields
 
