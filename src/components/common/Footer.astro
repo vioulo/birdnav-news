@@ -6,25 +6,28 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="page font-ui text-muted mt-24 pb-10 text-sm">
-  <p class="border-border border-t pt-5">
-    {`© ${year} ${site.author}`}
-    {' · '}
-    <a href={site.url} class="underline">
-      {site.mainSiteName}
-    </a>
-    {' · '}
-    <a href={withBase('/rss.xml')} class="underline">
-      {ui.rss}
-    </a>
-    {' · '}
-    <a href={withBase('/feed.json')} class="underline">
-      {ui.jsonFeed}
-    </a>
-    {' · '}
-    {/* Keep the original theme credit. */}
-    <a href="https://ondelva.com/themes/gloss" rel="nofollow" class="underline">
-      Gloss
-    </a>{' '}
-    theme by ondelva
-  </p>
+  <div class="border-border flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t pt-5">
+    <p>
+      {`© ${year} ${site.author}`}
+      {' · '}
+      <a href={site.url} class="underline">
+        {site.mainSiteName}
+      </a>
+      {' · '}
+      <a href={withBase('/rss.xml')} class="underline">
+        {ui.rss}
+      </a>
+      {' · '}
+      <a href={withBase('/feed.json')} class="underline">
+        {ui.jsonFeed}
+      </a>
+    </p>
+    {/* Keep the original theme credit, aligned to the end of the footer. */}
+    <p class="ms-auto text-end">
+      <a href="https://ondelva.com/themes/gloss" rel="nofollow" class="underline">
+        Gloss
+      </a>{' '}
+      theme by ondelva
+    </p>
+  </div>
 </footer>

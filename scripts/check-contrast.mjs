@@ -5,10 +5,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 
 // Edit these two lists when the theme adds a text or background token.
-const texts = ['--foreground', '--muted', '--primary', '--primary-hover'];
+const texts = ['--foreground', '--muted', '--primary', '--primary-hover', '--brand-green'];
 const backgrounds = ['--background', '--surface'];
 const extraPairs = [
   ['--on-primary', '--primary'],
+  ['--on-primary', '--primary-hover'],
+  ['--on-primary', '--brand-green'],
   ['--foreground', '--mark'],
 ];
 

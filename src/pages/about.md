@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/Page.astro
-title: 关于
+title: About
 description: BirdNav News 分享每日新鲜事。
 ---
 

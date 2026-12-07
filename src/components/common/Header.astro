@@ -15,18 +15,28 @@ const current = (href: string) => {
 ---
 
 <header class="page flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-7 pb-2">
-  <a
-    href={withBase('/')}
-    data-astro-prefetch="viewport"
-    class="text-xl leading-none font-bold italic no-underline"
-  >
-    {site.name}
-  </a>
+  <div class="inline-flex shrink-0 items-baseline gap-2">
+    <a
+      href={site.url}
+      aria-label={site.mainSiteName}
+      class="brand-home relative inline-block px-2 py-1.5 text-xl leading-none font-bold italic no-underline"
+    >
+      <span aria-hidden="true" class="brand-pointer"></span>
+      {site.brand.main}
+    </a>
+    <a
+      href={withBase('/')}
+      data-astro-prefetch="viewport"
+      class="font-ui text-primary hover:text-primary-hover text-base leading-none font-medium no-underline hover:underline"
+    >
+      {site.brand.section}
+    </a>
+  </div>
   {/* Nav and toggle wrap as one group, so the toggle never drops to a line of its own.
       items-center keeps the icon on the same midline as the menu text. */}
   <div class="font-ui text-muted ms-auto flex items-center gap-x-5 text-sm">
     <nav aria-label={ui.mainNav}>
-      <ul class="flex flex-wrap gap-x-5">
+      <ul class="flex flex-wrap items-baseline gap-x-5">
         {nav.header.map(({ label, href }) => (
           <li>
             <a

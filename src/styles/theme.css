@@ -60,3 +60,76 @@ html,
 .hand {
   line-height: 1.45;
 }
+
+/* The main-site wordmark has an explicit green interaction cue. */
+:root {
+  --brand-green: light-dark(#196b45, #80cba1);
+}
+
+.brand-home {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.brand-pointer {
+  position: absolute;
+  left: 12px;
+  top: calc(100% + 5px);
+  width: 9px;
+  height: 8px;
+  background: var(--brand-green);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  transform: translate(0, 0);
+  transition: transform 250ms ease;
+}
+
+.brand-home:is(:hover, :focus-visible) {
+  animation: brand-background-blink 1400ms step-end 700ms infinite;
+}
+
+.brand-home:is(:hover, :focus-visible) .brand-pointer {
+  transform: translate(-24px, -25px) rotate(-90deg);
+  animation: brand-pointer-travel 700ms ease-in-out;
+}
+
+@keyframes brand-pointer-travel {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-10px, -1px) rotate(-15deg);
+  }
+  40% {
+    transform: translate(-20px, -6px) rotate(-35deg);
+  }
+  60% {
+    transform: translate(-26px, -14px) rotate(-60deg);
+  }
+  80% {
+    transform: translate(-26px, -21px) rotate(-80deg);
+  }
+  100% {
+    transform: translate(-24px, -25px) rotate(-90deg);
+  }
+}
+
+@keyframes brand-background-blink {
+  0%,
+  100% {
+    background-color: var(--primary);
+  }
+  50% {
+    background-color: var(--primary-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-home:is(:hover, :focus-visible) {
+    animation: none;
+  }
+  .brand-home:is(:hover, :focus-visible) .brand-pointer {
+    transform: none;
+    animation: none;
+  }
+}

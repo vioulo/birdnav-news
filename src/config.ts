@@ -6,12 +6,13 @@ export const site = {
   locale: 'zh-CN', // BCP 47. Also the language of dates and numbers.
   author: 'BirdNav',
   mainSiteName: 'BirdNav 飞鸟导航',
+  brand: { main: 'BirdNav', section: 'News' },
   defaultOgImage: '/og-default.png',
 } as const;
 
 export const nav = {
   header: [
-    { label: 'All', href: '/posts/' },
+    { label: 'Archive', href: '/posts/' },
     { label: 'About', href: '/about/' },
   ],
 } as const;
