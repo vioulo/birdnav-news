@@ -45,3 +45,7 @@ Replace `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png
 ## Verification
 
 Run `pnpm check && pnpm build`. After colour changes, also run `pnpm check:contrast`; after changes in `src/lib/`, run `pnpm test`. Inspect layout and colour changes on a long post at 360px and at least 1280px, including margin notes and both colour modes. The development styleguide is at `/news/styleguide`.
+
+## Archive month filter
+
+The archive heading includes an expandable filter with the latest six calendar months (including the current month, in Asia/Shanghai) and a native month picker. Month pages use `/news/posts/YYYY/MM/`, reuse the post list, and exclude drafts. Empty months show a message. The picker covers the oldest published month or the last six months, whichever starts earlier, through the current or latest published month. Recent links and pages work without JavaScript; the picker uses a small navigation script. Month routes and recent shortcuts update at build time.

@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Archive from '../../../components/gloss/Archive.astro';
+import { getPosts } from '../../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const current = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+  }).format(new Date());
+  const [year, month] = current.split('-').map(Number);
+  const sixMonthsAgo = new Date(Date.UTC(year, month - 6, 1)).toISOString().slice(0, 7);
+  const months = posts.map((post) => post.data.date.toISOString().slice(0, 7));
+  const first = [...months, sixMonthsAgo].sort()[0];
+  const last = [...months, current].sort().at(-1)!;
+  const cursor = new Date(`${first}-01T00:00:00Z`);
+  const paths = [];
+  while (cursor.toISOString().slice(0, 7) <= last) {
+    const selectedMonth = cursor.toISOString().slice(0, 7);
+    const [year, month] = selectedMonth.split('-');
+    paths.push({ params: { year, month }, props: { posts, selectedMonth } });
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { posts, selectedMonth } = Astro.props;
+---
+
+<Archive posts={posts} selectedMonth={selectedMonth} />

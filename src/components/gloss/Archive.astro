@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { byYear, type Post } from '../../lib/posts';
+import { withBase } from '../../lib/paths';
+import { site, ui } from '../../config';
+
+interface Props {
+  posts: Post[];
+  selectedMonth?: string;
+}
+const { posts, selectedMonth } = Astro.props;
+const now = new Date();
+const currentMonth = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+}).format(now);
+const [year, month] = currentMonth.split('-').map(Number);
+const recent = Array.from({ length: 6 }, (_, index) =>
+  new Date(Date.UTC(year, month - 1 - index, 1)).toISOString().slice(0, 7),
+);
+const postMonths = posts.map((post) => post.data.date.toISOString().slice(0, 7));
+const minMonth = [...postMonths, recent[5]].sort()[0];
+const maxMonth = [...postMonths, currentMonth].sort().at(-1)!;
+const filtered = selectedMonth
+  ? posts.filter((post) => post.data.date.toISOString().startsWith(selectedMonth))
+  : posts;
+const monthLabel = (value: string) => {
+  const [year, month] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat(site.locale, {
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
+};
+const monthPath = (value: string) => withBase(`/posts/${value.replace('-', '/')}/`);
+const title = selectedMonth ? `${ui.archive.title} · ${selectedMonth}` : ui.archive.title;
+---
+
+<Base title={title} description={ui.archive.description(filtered.length)}>
+  <div class="page max-w-content pt-14 sm:pt-20">
+    <header class="relative">
+      <h1 class="pe-20 text-3xl font-bold sm:text-4xl">{ui.archive.title}</h1>
+      <p class="hand mt-3 text-2xl" aria-live="polite">
+        <span aria-hidden="true">↳ </span>
+        {ui.archive.count(filtered.length)}
+      </p>
+      {selectedMonth && <p class="font-ui text-muted mt-2 text-sm">{monthLabel(selectedMonth)}</p>}
+      <details class="font-ui mt-5">
+        <summary class="text-primary absolute end-0 top-1 cursor-pointer text-sm underline underline-offset-4">
+          {ui.archive.filter}
+        </summary>
+        <div class="border-border border-y py-5">
+          <p class="text-muted mb-3 text-sm">{ui.archive.recentMonths}</p>
+          <nav aria-label={ui.archive.recentMonths} class="flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <a
+              href={withBase('/posts/')}
+              aria-current={!selectedMonth ? 'page' : undefined}
+              class="text-primary underline underline-offset-4"
+            >
+              {ui.archive.allMonths}
+            </a>
+            {recent.map((value) => (
+              <a
+                href={monthPath(value)}
+                aria-current={selectedMonth === value ? 'page' : undefined}
+                class="text-primary underline underline-offset-4 aria-[current=page]:font-bold"
+              >
+                {monthLabel(value)}
+              </a>
+            ))}
+          </nav>
+          <form
+            data-month-filter
+            data-base={withBase('/posts/')}
+            class="mt-5 flex flex-wrap items-end gap-3"
+          >
+            <label class="min-w-0 text-sm">
+              <span class="mb-2 block">{ui.archive.chooseMonth}</span>
+              <input
+                type="month"
+                name="month"
+                required
+                min={minMonth}
+                max={maxMonth}
+                value={selectedMonth ?? currentMonth}
+                class="border-border bg-background text-foreground max-w-full border px-3 py-2"
+              />
+            </label>
+            <button type="submit" class="border-primary text-primary border px-4 py-2 text-sm">
+              {ui.archive.apply}
+            </button>
+          </form>
+          <noscript>
+            <p class="text-muted mt-3 text-sm">{ui.archive.noScript}</p>
+          </noscript>
+        </div>
+      </details>
+    </header>
+    {filtered.length === 0 && (
+      <p class="text-muted mt-12">
+        {ui.archive.empty}{' '}
+        <a class="text-primary underline" href={withBase('/posts/')}>
+          {ui.archive.allMonths}
+        </a>
+      </p>
+    )}
+    {byYear(filtered).map(([year, list]) => (
+      <section aria-labelledby={`y${year}`} class="mt-12">
+        <h2 id={`y${year}`} class="font-ui mb-3 text-sm font-semibold tabular-nums">
+          {year}
+        </h2>
+        <PostList posts={list} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-month-filter]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const input = form.querySelector<HTMLInputElement>('input[type="month"]');
+    if (!input || !/^\d{4}-\d{2}$/.test(input.value)) return;
+    location.assign(`${form.dataset.base}${input.value.replace('-', '/')}/`);
+  });
+</script>

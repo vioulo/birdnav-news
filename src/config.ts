@@ -60,6 +60,13 @@ export const ui = {
   allEssays: (count: number) => `全部 ${count} 篇`,
   archive: {
     title: 'News Archive',
+    filter: '筛选',
+    recentMonths: '最近半年',
+    allMonths: '全部文章',
+    chooseMonth: '选择具体月份',
+    apply: '查看',
+    empty: '这个月还没有文章。',
+    noScript: '具体月份选择需要启用 JavaScript，也可以使用上方月份链接。',
     description: (count: number) => `共 ${count} 篇，新的在前。`,
     count: (count: number) => `${count} ${count === 1 ? 'post' : 'posts'}, newest first.`,
   },
