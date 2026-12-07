@@ -1,41 +1,6 @@
-# Writing
+# Content formatting
 
-Everything you publish lives in `src/content/`. A post is one Markdown (`.md`) or MDX (`.mdx`) file; the filename is its URL. This page covers the fields, the margin notes, the hand marks, and pictures, quotes and lists.
-
-## A post
-
-```md
----
-title: On keeping a commonplace book
-description: Three centuries of readers kept one notebook for everything. I started again.
-date: 2026-10-04
-tags: [notebooks, reading]
-type: article
----
-
-For three centuries, readers kept a single notebook for everything worth
-remembering.[^1] The habit faded when paper got cheap.
-
-[^1]: Locke published a method for indexing one in 1685.
-```
-
-Save it as `src/content/posts/YYYY-MM-DD-slug.md` (lowercase ASCII slug). It appears at `/news/posts/YYYY-MM-DD-slug/`, on the home page, in the archive, and in the RSS and JSON feeds. The date in the filename must match `date`. The exact contract for this site, including `type`, is in [文章写作](writing.md). Unknown frontmatter keys fail the build.
-
-## Fields
-
-| Field         | Required | What it does                                                                                  |
-| ------------- | -------- | --------------------------------------------------------------------------------------------- |
-| `title`       | yes      | The heading, the page title, the feed item. Non-empty.                                        |
-| `description` | yes      | The italic line under the title; also the search-engine and social description. Non-empty.    |
-| `date`        | yes      | `YYYY-MM-DD`, date only. Sorts the lists and groups the archive by year. Must match the filename. |
-| `type`        | yes      | `digest` or `article`. Shown on the post and written to both feeds.                           |
-| `tags`        | yes      | A list of non-empty strings. May be `[]`. Printed under the post. No tag archive pages.       |
-| `updated`     |          | Shown after the date as "更新于 …" when you revise a post.                                    |
-| `note`        |          | Up to 60 characters, set in handwriting under the title in lists.                             |
-| `ogImage`     |          | An image in `src/` for social cards. Without it, `site.defaultOgImage`.                       |
-| `draft`       |          | `true` keeps the post out of every page, list, and feed, in development too.                  |
-
-Word count and reading time are counted from the text at build time. They are not fields.
+This guide covers the Markdown and MDX features used by BirdNav News. For filenames, frontmatter, and a digest example, see [文章写作](writing.md). For subscription formats, see [Feed](feed.md).
 
 ## Margin notes
 
@@ -101,7 +66,3 @@ A rumor starts with the characters `【传言】` at the beginning of a title or
 ## Pages
 
 `src/pages/about.md` is an ordinary Markdown page with `layout: ../layouts/Page.astro` in its frontmatter. Footnotes become margin notes there too. Copy it for any other page (`colophon.md`, `uses.md`) and link it from `nav.header` in `src/config.ts`.
-
-## Adding a field
-
-Add it to the `posts` schema in `src/content.config.ts`, then use it where you want it shown, usually `src/pages/posts/[slug].astro`. Run `pnpm check` afterwards: every sample post is validated against the schema.

@@ -8,22 +8,22 @@ Site settings live in `src/config.ts`, colours and spacing in `src/styles/`, fon
 
 | Key              | What it is                                                                                     |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
-| `name`           | The site's name: the header, page titles, the feed. For a personal site, usually your name.    |
+| `name`           | The site's name: the header, page titles, the feed. Currently BirdNav News.                    |
 | `description`    | The home page's meta description and the feed description.                                     |
 | `url`            | Your domain, `https://…`, no trailing slash. Sitemap, canonical links and social cards use it. |
-| `locale`         | The page language, `en`, `ko`, `de` …, and the language of dates and numbers.                  |
+| `locale`         | The page language, currently `zh-CN`, and the language of dates and numbers.                   |
 | `author`         | Your name in the footer, structured data and social cards.                                     |
 | `defaultOgImage` | The social card for pages without their own: a 1200×630 PNG in `public/`.                      |
 
-`seo.titleTemplate` sets page titles (`%s · Your Name`). `seo.jsonLd` says whether the site belongs to a `Person` or an `Organization`.
+`seo.titleTemplate` sets page titles (`%s · BirdNav News`). `seo.jsonLd` says whether the site belongs to a `Person` or an `Organization`.
 
 ## Navigation
 
-`nav.header` in `src/config.ts`: a list of `{ label, href }`. The current page is underlined. The name in the header always links home. The footer holds the copyright line and the RSS link: edit `src/components/common/Footer.astro`.
+`nav.header` in `src/config.ts`: a list of `{ label, href }`. The current page is underlined. The name in the header always links home. Use base-relative page paths such as `/posts/`; the header adds `/news`. The footer holds the copyright line and both feed links: edit `src/components/common/Footer.astro`.
 
 ## Words and language
 
-Every word the theme prints is in `ui` at the end of `src/config.ts`: the reading time and word count, the archive heading, the earlier/later links, the 404 page, the theme switch. To publish in another language, set `site.locale` and translate `ui`. Counts are functions, so plurals stay right: ``essays: (count) => `${count} Essays` ``. The fonts load their Latin characters only (`subsets: ['latin']` in `astro.config.mjs`): for another script, add its subset if the font has one, or the text falls back to the system face.
+Reader-facing copy lives in `site`, `gloss`, and `ui` in `src/config.ts`. Keep it in Simplified Chinese, except for the site name, header navigation, `gloss.introNote`, the 404 handwritten line, and margin-note labels, which stay in English. Keep `site.url` as the origin (`https://birdnav.com`), without `/news`; Astro adds the base path to generated URLs.
 
 ## The home page
 
@@ -33,7 +33,7 @@ Every word the theme prints is in `ui` at the end of `src/config.ts`: the readin
 | ------------- | ----------------------------------------------------------------------------- |
 | `intro`       | The opening sentence. `==text==` highlights, `++text++` underlines in pencil. |
 | `introNote`   | One handwritten line under it. `''` leaves it out.                            |
-| `homePosts`   | How many recent posts to list. The rest are in `/posts`.                      |
+| `homePosts`   | How many recent posts to list. The rest are in `/news/posts/`.                |
 | `marginNotes` | `false` renders footnotes as an ordinary list instead of margin notes.        |
 
 ## Colours and other tokens
@@ -82,15 +82,15 @@ The site follows the reader's system setting; the icon button in the header cycl
 
 To use another face, change `name` in the `fonts` list and run `pnpm dev`. For a font that needs a wider character set, change `subsets`.
 
-Fonts differ in how big they look at the same size. `src/styles/gloss.css` sets `font-size-adjust` per role to the x-heights of the default fonts, so another face you choose renders at about the same visual size. If your own font looks too large or small, adjust those three numbers.
+The webfonts cover Latin characters only. Chinese text falls back to installed system fonts: serif faces for body text, sans-serif faces for UI, and kai/serif faces for notes. The fallback lists live in `astro.config.mjs`. BirdNav overrides `font-size-adjust` to `none` in `src/styles/theme.css` so Latin x-height adjustments do not enlarge Chinese glyphs; keep that override when changing fonts.
 
 ## Footer credit
 
-The footer carries one line crediting the theme: `Gloss theme by ondelva`, linking to the theme's page. It is a plain link in `src/components/common/Footer.astro`; delete it and the separator before it if you would rather not have it. Keeping it is how other people find the theme. Gloss Pro ships without it.
+Keep the MIT license and the `Gloss theme by ondelva` footer credit in `src/components/common/Footer.astro`.
 
 ## Analytics
 
-`analytics` in `src/config.ts`. Off by default: `provider: null` renders nothing and the site loads no third-party script.
+`analytics` in `src/config.ts`. Off by default: `provider: null` renders no analytics tag from this component. Hosting providers may inject their own analytics independently.
 
 | `provider`    | `id`                      | `host`                                 |
 | ------------- | ------------------------- | -------------------------------------- |
@@ -101,3 +101,7 @@ The footer carries one line crediting the theme: `Gloss theme by ondelva`, linki
 ## Favicon and default social card
 
 Replace `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png` and `public/og-default.png` (1200×630). This site's icons are the BirdNav mark, linked from the page `<head>` so they resolve under the `/news` base.
+
+## Verification
+
+Run `pnpm check && pnpm build` after changes. For colours, also run `pnpm check:contrast`; for `src/lib/`, run `pnpm test`. For layout or colour changes, inspect a long post at 360px and at least 1280px, including margin notes and both colour modes. See [部署](deploy.md) for caching and hosting configuration.
