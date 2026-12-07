@@ -30,7 +30,7 @@ export const gloss = {
   // One handwritten line under it. Empty string to leave it out.
   // Pencil-blue asides are English; the opening line above stays Chinese.
   introNote: 'One digest a day',
-  homePosts: 20,
+  homePosts: 7,
 };
 
 export const features = {

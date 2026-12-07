@@ -11,7 +11,7 @@ Use `src/config.ts` for site settings. For post fields and body syntax, see [文
 | `seo`                      | Title template, social handle, structured-data owner                                   |
 | `gloss.intro`              | Home opening line; supports `==highlight==` and `++underline++`                        |
 | `gloss.introNote`          | Short handwritten line; empty string hides it                                          |
-| `gloss.homePosts`          | Number of recent posts on the home page                                                |
+| `gloss.homePosts`          | Number of recent posts on the home page; currently 7                                   |
 | `gloss.marginNotes`        | Margin notes when `true`, ordinary footnotes when `false`                              |
 | `features.darkMode`        | Show the system/light/dark toggle; system preference still applies when hidden         |
 | `ui`                       | Interface labels, dates, reading time, navigation, and error-page copy                 |
