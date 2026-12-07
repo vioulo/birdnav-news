@@ -3,8 +3,8 @@ import { render } from 'astro:content';
 import katexCss from 'katex/dist/katex.min.css?url';
 import Base from '../../layouts/Base.astro';
 import GlossBody from '../../components/gloss/GlossBody.astro';
-import { seo, site, ui } from '../../config';
-import { absoluteUrl } from '../../lib/paths';
+import { site, ui } from '../../config';
+import { absoluteUrl, withBase } from '../../lib/paths';
 import { formatDate, getPosts, postPath, type Post } from '../../lib/posts';
 import { renderTitle } from '../../lib/text';
 
@@ -43,14 +43,61 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
       inLanguage: site.locale,
       articleSection: ui.postType[type],
       keywords: tags.join(', '),
-      author: { '@type': seo.jsonLd.type, name: seo.jsonLd.name },
+      author: { '@id': new URL('#organization', site.url).href },
+      publisher: { '@id': new URL('#organization', site.url).href },
+      isPartOf: { '@id': `${absoluteUrl('/', Astro.site ?? site.url)}#website` },
       mainEntityOfPage: url,
       wordCount: post.words,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: site.mainSiteName, item: site.url },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: site.name,
+          item: absoluteUrl('/', Astro.site ?? site.url),
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: ui.archive.title,
+          item: absoluteUrl('/posts/', Astro.site ?? site.url),
+        },
+        { '@type': 'ListItem', position: 4, name: title, item: url },
+      ],
     },
   ]}
 >
   {remarkPluginFrontmatter.hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
   <article class="page pt-14 sm:pt-20">
+    <nav
+      aria-label={ui.breadcrumbs}
+      class="max-w-content font-ui text-muted mb-6 text-sm leading-relaxed"
+    >
+      <ol class="flex flex-wrap gap-x-2 gap-y-1">
+        <li>
+          <a href={site.url} class="underline">
+            {site.mainSiteName}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href={withBase('/')} class="underline">
+            {site.name}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href={withBase('/posts/')} class="underline">
+            {ui.archive.title}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
     <header class="max-w-content mb-10">
       <h1
         class="text-[clamp(2rem,5vw,2.75rem)] leading-[1.1] font-bold tracking-tight"

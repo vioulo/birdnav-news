@@ -30,15 +30,24 @@ const home = new URL(withBase('/'), Astro.site).href;
 const locale = Astro.currentLocale ?? site.locale;
 const ogLocale = locale.replace('-', '_');
 
+const publisherId = new URL('#organization', site.url).href;
 const schema = [
   {
     '@context': 'https://schema.org',
+    '@type': seo.jsonLd.type,
+    '@id': publisherId,
+    name: seo.jsonLd.name,
+    url: site.url,
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${home}#website`,
     name: site.name,
     description: site.description,
     url: home,
     inLanguage: locale,
-    publisher: { '@type': seo.jsonLd.type, name: seo.jsonLd.name, url: home },
+    publisher: { '@id': publisherId },
   },
   ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d })),
 ];

@@ -5,6 +5,7 @@ export const site = {
   url: 'https://birdnav.com',
   locale: 'zh-CN', // BCP 47. Also the language of dates and numbers.
   author: 'BirdNav',
+  mainSiteName: 'BirdNav 飞鸟导航',
   defaultOgImage: '/og-default.png',
 } as const;
 
@@ -18,7 +19,7 @@ export const nav = {
 export const seo = {
   titleTemplate: `%s · ${site.name}`,
   twitterHandle: '',
-  jsonLd: { type: 'Organization' as 'Person' | 'Organization', name: site.name },
+  jsonLd: { type: 'Organization' as 'Person' | 'Organization', name: site.author },
 };
 
 // The Gloss: handwritten margin notes and marks.
@@ -49,6 +50,9 @@ export const analytics = {
 export const ui = {
   skipToContent: '跳到正文',
   mainNav: '主导航',
+  breadcrumbs: '当前位置',
+  archiveLink: '返回新闻存档',
+  contents: '本文目录',
   rss: 'RSS',
   jsonFeed: 'JSON',
   theme: { name: '主题', system: '跟随系统', light: '浅色', dark: '深色' },

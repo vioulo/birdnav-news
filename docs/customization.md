@@ -49,3 +49,5 @@ Run `pnpm check && pnpm build`. After colour changes, also run `pnpm check:contr
 ## Archive month filter
 
 The archive heading includes an expandable filter with the latest six calendar months (including the current month, in Asia/Shanghai) and a native month picker. Month pages use `/news/posts/YYYY/MM/`, reuse the post list, and exclude drafts. Empty months show a message. The picker covers the oldest published month or the last six months, whichever starts earlier, through the current or latest published month. Recent links and pages work without JavaScript; the picker uses a small navigation script. Month routes and recent shortcuts update at build time.
+
+`site.mainSiteName` labels the main-site links. `seo.jsonLd` identifies the publisher at `site.url`; News has its own WebSite identity and article breadcrumbs. Keep the publisher identifier aligned with the main-site structured data.

@@ -89,3 +89,13 @@ curl -sS -D - -o /dev/null https://birdnav.com/news/feed.json
 HTML 应返回 `Cache-Control: public, max-age=60`，预热后预期出现 `CF-Cache-Status: HIT`。RSS 和 JSON Feed 应分别返回 `application/rss+xml`、`application/feed+json`。
 
 内容更新可能延迟约一分钟。需要立即更新时，在 **Caching → Configuration → Purge Cache → Custom Purge** 清除受影响的首页、归档和文章 URL；浏览器已缓存的页面需强制刷新。
+
+## Main-site search discovery
+
+Serve a valid `/robots.txt` from the main-site repository or nginx. `/news/robots.txt` does not control the host. Preserve the main site's existing crawl rules and add:
+
+```text
+Sitemap: https://birdnav.com/news/sitemap-index.xml
+```
+
+Keep the main site's sitemap declaration too, if one exists. Submit the News sitemap to the domain's search-console property. News links back to the main site and uses `https://birdnav.com/#organization` for its publisher; use the same identifier in main-site structured data when updating that repository.
