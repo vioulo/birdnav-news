@@ -1,68 +1,61 @@
 # Content formatting
 
-This guide covers the Markdown and MDX features used by BirdNav News. For filenames, frontmatter, and a digest example, see [文章写作](writing.md). For subscription formats, see [Feed](feed.md).
+For filenames, frontmatter, and a digest example, see [文章写作](writing.md). This guide covers the Markdown and MDX body syntax supported by BirdNav News.
 
 ## Margin notes
 
-Write footnotes the usual Markdown way: a marker in the text, the note anywhere below.
+Use ordinary Markdown footnotes:
 
 ```md
-It took eleven seconds to save.[^save]
+The result needs independent verification.[^source]
 
-[^save]: I timed it with a kitchen timer, twice.
+[^source]: Link to the source and explain any limitations here.
 ```
 
-Gloss turns each footnote into a handwritten note in the margin, beside the paragraph that first mentions it.[^here] On phones the note sits under that paragraph instead. There is no list of footnotes at the end of the page.
+Notes appear beside the first referencing paragraph on wide screens and below it on mobile. Repeated references reuse the same number without duplicating the note. Notes longer than 200 characters use small print; links, emphasis, and inline code are supported.
 
-- Labels can be numbers or words (`[^1]`, `[^save]`). Notes are numbered in reading order, whatever the label.
-- A second mention of the same footnote shows its number again but does not repeat the note.
-- A note longer than 200 characters is set in small print rather than handwriting, because long handwriting is tiring to read. The limit is `LONG_NOTE` in `src/lib/gloss-plugin.ts`.
-- A note can hold links, `*italics*` and `` `code` ``. Several paragraphs in one note are joined with line breaks.
-- A marker with no matching note stays visible as you wrote it, so you can spot it.
+Set `gloss.marginNotes: false` in `src/config.ts` to use ordinary footnotes instead.
 
-Prefer ordinary footnotes? Set `gloss.marginNotes` to `false` in `src/config.ts` and they render as a list at the end of the post.
-
-[^here]: Like this one, if you are reading this on the demo site. On GitHub it is an ordinary footnote.
-
-## Highlighter and pencil underline
+## Marks and rumors
 
 ```md
-Search makes retrieval free, so ==nothing gets filed==.
-It was ++how often I went back++ that surprised me.
+This is ==highlighted==, and this is ++underlined in pencil++.
+
+- 【传言】An unverified claim, followed by its source.
 ```
 
-`==text==` is a highlighter stroke, `++text++` a pencil underline. Both work inside plain text and do not reach across a link, emphasis or code. Text like `C++` or `a == b` is left alone because the marks need a word right after the opening pair.
-
-The home page opening line in `src/config.ts` (`gloss.intro`) takes the same two marks.
+Marks work within plain text and do not cross links, emphasis, code, or formulas. `【传言】` is ordinary text at the start of a title or paragraph, including list items; it remains visible in feeds.
 
 ## Math
 
-Write a formula between dollar signs: `$…$` inside a sentence, `$$…$$` on lines of its own. It works in margin notes too. It is set with KaTeX when the site is built, so the page needs no script, and only a post with math loads KaTeX's stylesheet. Chemical equations use mhchem: `$\ce{2H2 + O2 -> 2H2O}$`.
+Use `$…$` for inline math and `$$…$$` on separate lines for display math. Chemical equations use mhchem, for example `$\ce{2H2 + O2 -> 2H2O}$`.
 
-Two dollar signs in one paragraph (`$20 and $30`) read as a formula between them. Write `\$` for a dollar sign you mean literally. A highlighter or pencil mark does not reach across a formula, as it does not across code.
+KaTeX renders at build time; only posts containing math load its stylesheet. Math also works in notes. Escape literal dollar signs as `\$` so prices are not interpreted as formulas.
 
-## Pictures, quotes and lists
+## Images and captions
 
-Put pictures next to the post, in `src/content/posts/images/`, and link them relatively. They are resized at build time. A line set wholly in italics right after a picture is its caption:
+Store images in `src/content/posts/images/` and use relative Markdown links. Images are optimized at build time. An italic paragraph immediately after an image becomes its caption.
 
 ```md
-![A page of printed proof with handwritten corrections in every margin](./images/proof.jpg)
+![Describe the image for readers who cannot see it](./images/example.jpg)
 
-_A page of Balzac's Eugénie Grandet, 1833. The Morgan Library & Museum, public domain._
+_Image caption and source._
 ```
 
-A quote whose last paragraph starts with an em dash gets that paragraph set as its attribution, small and upright:
+Replace the example path with an actual image. Always provide meaningful alt text.
+
+## Quotes and lists
+
+Start the last paragraph of a blockquote with an em dash to render it as an attribution:
 
 ```md
-> The first draft of anything is a way of finding out what you think.
+> Quoted passage.
 >
-> — A note pinned above my desk
+> — Source or author
 ```
 
-Task lists (`- [x] done`, `- [ ] not yet`) get a pencilled box, ticked by hand. Ordinary lists, tables, code blocks and `###` subheadings are styled too.
+Ordinary lists, tables, fenced code blocks, and task lists (`- [ ]`, `- [x]`) are supported.
 
-A rumor starts with the characters `【传言】` at the beginning of a title or a paragraph (a list item's text counts). They are ordinary text, not a frontmatter field, so a feed or a page without the stylesheet still shows them. The theme wraps that prefix in `<span class="rumor">` and draws it a little quieter.
+## Standalone pages
 
-## Pages
-
-`src/pages/about.md` is an ordinary Markdown page with `layout: ../layouts/Page.astro` in its frontmatter. Footnotes become margin notes there too. Copy it for any other page (`colophon.md`, `uses.md`) and link it from `nav.header` in `src/config.ts`.
+Use `src/pages/about.md` as a template, with `layout: ../layouts/Page.astro` in frontmatter. Margin notes work there too. Add navigation links in `nav.header` in `src/config.ts`; see [Customization](customization.md).

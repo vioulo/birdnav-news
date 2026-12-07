@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 // One file per post: src/content/posts/YYYY-MM-DD-slug.md
 // The filename (without extension) is the id and the URL slug.
-// Unknown frontmatter keys fail the build (.strict()). See README.md for the contract.
+// Unknown frontmatter keys fail the build (.strict()). See docs/writing.md for the contract.
 const posts = defineCollection({
   loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>

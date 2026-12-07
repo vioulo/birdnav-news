@@ -65,7 +65,7 @@ The signature is **the gloss**. Markdown footnotes become margin notes: `src/lib
 
 ## Content model
 
-**posts** (`src/content/posts/YYYY-MM-DD-slug.md`): required `title`, `description`, `date`, `tags`, `type` (`digest` or `article`); optional `updated`, `note` (60 characters), `ogImage`, `draft`. Unknown keys fail the build. The filename date must match `date`. Contract in `README.md`; field notes in `docs/content.md`.
+**posts** (`src/content/posts/YYYY-MM-DD-slug.md`): required `title`, `description`, `date`, `tags`, `type` (`digest` or `article`); optional `updated`, `note` (60 characters), `ogImage`, `draft`. Unknown keys fail the build. The filename date must match `date`. Contract and field notes in `docs/writing.md`; body syntax in `docs/content.md`.
 
 Computed, and therefore not fields: word count, reading time, year groups, note numbers, every URL. Do not add a field for any of them.
 
