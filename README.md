@@ -14,8 +14,6 @@ pnpm install
 pnpm dev
 ```
 
-打开 <http://localhost:4321/news/>。
-
 ### 构建与预览
 
 ```sh
@@ -44,4 +42,9 @@ pnpm check:contrast  # 颜色对比度
 
 ## 许可
 
-基于 [Gloss](https://astro.build/themes/details/gloss/)（[源码](https://github.com/ondelva/astro-theme-gloss)），采用 [MIT 许可证](LICENSE)，保留页脚署名。第三方内容见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+- **代码与技术文档**：采用 [MIT 许可证](LICENSE)，基于 [Gloss](https://astro.build/themes/details/gloss/)（[源码](https://github.com/ondelva/astro-theme-gloss)），保留原作者声明和页脚署名。
+- **原创文章**：采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，允许署名转载、改编和商业使用；转载时注明作者、原文链接、许可证及修改情况。
+- **BirdNav 名称、Logo 和品牌资源**：保留权利，不随代码和文章授权；部署自己的站点时请替换。
+- **第三方引用与资源**：遵循各自授权，见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+具体范围与例外见 [CONTENT-LICENSE.md](CONTENT-LICENSE.md)，CC BY 4.0 全文见 [licenses/CC-BY-4.0.txt](licenses/CC-BY-4.0.txt)。以上声明不撤销此前已有效授予的权利。

@@ -24,5 +24,11 @@ similar). Those fonts are not copied into this repository.
 The default social card (`public/og-default.png`) was replaced for BirdNav. It is
 generated for this site and is not the theme's original card.
 
-Sample posts shipped with the theme were removed. The one post in
-`src/content/posts/` is a labeled placeholder, not news.
+The repository contains published BirdNav articles and a labeled sample digest.
+Original article text for which BirdNav holds the necessary rights is covered by
+CC BY 4.0; see CONTENT-LICENSE.md. Third-party quotations and linked source material
+are not relicensed by their inclusion in an article or feed.
+
+The BirdNav icons and default social card listed above are brand assets excluded
+from the code and article licenses, subject to rights already granted under an
+earlier applicable license. See CONTENT-LICENSE.md before reusing them.
