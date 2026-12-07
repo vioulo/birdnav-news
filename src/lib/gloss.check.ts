@@ -82,3 +82,19 @@ console.log('gloss: ok');
   assert.match(String((await mdxToJs(src, opts)).code), /"katex"/);
   console.log('math: ok');
 }
+
+// Source citations preserve links and avoid changing ordinary prose or inline citations.
+const sources = render(
+  'A report.（来源：[Official](https://example.com)）\n\nNormal [link](https://example.com).\n\n（来源：[Inline](https://example.com)） More text.\n',
+);
+assert.match(
+  sources,
+  /A report\.<span class="gloss-source">（来源：<a href="https:\/\/example.com">Official<\/a>）<\/span>/,
+);
+assert.equal(sources.match(/class="gloss-source"/g)?.length, 1);
+assert.match(sources, /Normal <a href="https:\/\/example.com">link<\/a>\./);
+assert.match(sources, /<\/a>） More text\./);
+
+await mdxToJs('A report.（来源：[Official](https://example.com)）', {
+  mdastPlugins: [glossNotes, glossMarks],
+});

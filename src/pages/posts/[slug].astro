@@ -24,7 +24,8 @@ interface Props {
 }
 const { post, newer, older } = Astro.props;
 const { title, description, date, updated, tags, ogImage, type } = post.data;
-const { Content, remarkPluginFrontmatter } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const outline = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
 ---
 
@@ -95,15 +96,15 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page">{title}</li>
+        <li aria-current="page">{ui.currentArticle}</li>
       </ol>
     </nav>
     <header class="max-w-content mb-10">
       <h1
-        class="text-[clamp(2rem,5vw,2.75rem)] leading-[1.1] font-bold tracking-tight"
+        class="text-[clamp(2rem,5vw,2.75rem)] leading-[1.25] font-bold tracking-tight"
         set:html={renderTitle(title)}
       />
-      <p class="text-muted mt-3 text-xl italic">{description}</p>
+      <p class="text-muted mt-4 text-lg leading-relaxed sm:text-xl">{description}</p>
       <p class="font-ui text-muted mt-5 text-sm tabular-nums">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         {' · '}
@@ -121,11 +122,36 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
       </p>
     </header>
 
+    {outline.length > 1 && (
+      <details class="max-w-content font-ui border-border mb-8 border-y py-4 text-sm">
+        <summary class="text-primary cursor-pointer">{ui.contents}</summary>
+        <nav aria-label={ui.contents} class="mt-3">
+          <ol class="space-y-2 leading-relaxed">
+            {outline.map((heading) => (
+              <li class:list={{ 'ms-4': heading.depth === 3 }}>
+                <a href={`#${heading.slug}`} class="underline underline-offset-4">
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    )}
     <GlossBody>
       <Content />
     </GlossBody>
 
     <footer class="max-w-content font-ui mt-12 text-sm">
+      <p class="mb-5">
+        <a
+          href={withBase('/posts/')}
+          data-astro-prefetch="viewport"
+          class="text-primary underline underline-offset-4"
+        >
+          {ui.archiveLink}
+        </a>
+      </p>
       {tags.length > 0 && (
         <p class="text-muted">
           {ui.filedUnder} {tags.join(', ')}

@@ -51,6 +51,7 @@ export const ui = {
   skipToContent: '跳到正文',
   mainNav: '主导航',
   breadcrumbs: '当前位置',
+  currentArticle: '正文',
   archiveLink: '返回新闻存档',
   contents: '本文目录',
   rss: 'RSS',

@@ -59,3 +59,7 @@ Ordinary lists, tables, fenced code blocks, and task lists (`- [ ]`, `- [x]`) ar
 ## Standalone pages
 
 Use `src/pages/about.md` as a template, with `layout: ../layouts/Page.astro` in frontmatter. Margin notes work there too. Add navigation links in `nav.header` in `src/config.ts`; see [Customization](customization.md).
+
+## Article reading layout
+
+Long article titles use a relaxed line height. Articles with multiple second- or third-level headings include a collapsible table of contents; headings link to their existing anchors. Long news list items have extra separation, and a trailing `（来源：[Source](https://example.com)）` is rendered as a smaller source line with its link intact. Inline citations followed by more prose are unchanged. The article footer links back to the archive.

@@ -146,6 +146,38 @@ export const splitMarks = (value: string): Node[] | null => {
 const only = (node: Node | undefined, type: string) =>
   node?.type === 'paragraph' && node.children?.length === 1 && node.children[0]!.type === type;
 
+// A trailing Chinese source citation keeps its links but reads on a separate line.
+// Match only a final parenthesized citation; ordinary links and prose stay untouched.
+const formatSources = (node: Node): Node => {
+  const copy = plain(node);
+  copy.children = copy.children?.map(formatSources);
+  if (copy.type !== 'paragraph' || !copy.children?.length) return copy;
+  const children = copy.children;
+  const last = children.at(-1);
+  if (last?.type !== 'text' || !/）\s*$/.test(last.value ?? '')) return copy;
+  for (let i = children.length - 1; i >= 0; i--) {
+    const child = children[i]!;
+    if (child.type !== 'text') continue;
+    const start = child.value?.lastIndexOf('（来源：') ?? -1;
+    if (start < 0) continue;
+    const citation = children.slice(i);
+    if (!citation.some((part) => part.type === 'link')) return copy;
+    citation[0] = { type: 'text', value: child.value!.slice(start) };
+    const prefix = children.slice(0, i);
+    if (start) prefix.push({ type: 'text', value: child.value!.slice(0, start).trimEnd() });
+    copy.children = [
+      ...prefix,
+      {
+        type: 'emphasis',
+        data: { hName: 'span', hProperties: { className: ['gloss-source'] } },
+        children: citation,
+      },
+    ];
+    return copy;
+  }
+  return copy;
+};
+
 export const glossMarks: Plugin = {
   name: 'gloss-marks',
   before(root, ctx) {
@@ -155,7 +187,8 @@ export const glossMarks: Plugin = {
       ctx.insertChildAt(root, i, [node] as never);
     };
     for (let i = blocks.length - 1; i >= 0; i--) {
-      const block = blocks[i]!;
+      const block = formatSources(blocks[i]!);
+      swap(i, block);
       if (i > 0 && only(blocks[i - 1], 'image') && only(block, 'emphasis')) {
         swap(i, { ...plain(block), data: { hProperties: { className: ['gloss-caption'] } } });
         continue;
