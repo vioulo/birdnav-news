@@ -19,6 +19,8 @@ Use `src/config.ts` for site settings. For post fields and body syntax, see [文
 
 Keep `site.url` as `https://birdnav.com`, without `/news`, and `site.locale` as `zh-CN`. Reader-facing copy is Simplified Chinese, except the site name, header navigation, intro note, 404 handwritten line, and margin-note labels, which stay English.
 
+`ui.archive.title` is `News Archive`; `ui.archive.count` supplies the short English pencil-blue count line. Home and archive lists display full UTC dates as `YYYY-MM-DD`.
+
 Analytics providers are `plausible` (ID: domain), `umami` (ID: website ID), or `ga4` (ID: `G-…`). `host` is an optional self-hosted origin for Plausible or Umami. Hosting providers may inject analytics independently.
 
 ## Styles

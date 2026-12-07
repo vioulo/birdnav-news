@@ -59,9 +59,9 @@ export const ui = {
   recentEssays: '最近更新',
   allEssays: (count: number) => `全部 ${count} 篇`,
   archive: {
-    title: '全部文章',
+    title: 'News Archive',
     description: (count: number) => `共 ${count} 篇，新的在前。`,
-    count: (count: number) => `共 ${count} 篇，新的在前。`,
+    count: (count: number) => `${count} ${count === 1 ? 'post' : 'posts'}, newest first.`,
   },
   filedUnder: '标签',
   moreEssays: '更多文章',
