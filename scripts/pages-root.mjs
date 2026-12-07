@@ -1,7 +1,7 @@
 // After `astro build`, the site lives in dist/news because `base` is /news and
 // `outDir` is dist/news. The Worker publishes `dist` (wrangler.jsonc), so the
 // project root would otherwise be empty. Send that root to /news/.
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 
 const nested = new URL('../dist/news/index.html', import.meta.url);
 if (!existsSync(nested)) {
@@ -10,11 +10,26 @@ if (!existsSync(nested)) {
 }
 
 writeFileSync(new URL('../dist/_redirects', import.meta.url), '/ /news/ 301\n');
-// Workers static assets read this _headers file. Pin the feeds so .xml/.json
-// are not served as a generic type.
+// Keep HTML fresh for one minute so prefetched pages can be reused on navigation.
+// Generate exact paths: a broad /news/* rule would overlap the immutable asset rule.
+const pageHeaders = readdirSync(new URL('../dist/news/', import.meta.url), { recursive: true })
+  .filter((file) => file.endsWith('.html') && file !== '404.html')
+  .sort()
+  .map((file) => {
+    const route =
+      file === 'index.html' ? '' : file.replace(/index\.html$/, '').replace(/\.html$/, '');
+    return `/news/${route}\n  Cache-Control: public, max-age=60\n`;
+  })
+  .join('\n');
+
+// Workers static assets read this _headers file. Only content-hashed assets are immutable.
 writeFileSync(
   new URL('../dist/_headers', import.meta.url),
-  `/news/rss.xml
+  `${pageHeaders}
+/news/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/news/rss.xml
   Content-Type: application/rss+xml; charset=utf-8
 
 /news/feed.json

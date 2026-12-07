@@ -15,7 +15,11 @@ const current = (href: string) => {
 ---
 
 <header class="page flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-7 pb-2">
-  <a href={withBase('/')} class="text-xl leading-none font-bold italic no-underline">
+  <a
+    href={withBase('/')}
+    data-astro-prefetch="viewport"
+    class="text-xl leading-none font-bold italic no-underline"
+  >
     {site.name}
   </a>
   {/* Nav and toggle wrap as one group, so the toggle never drops to a line of its own.
@@ -27,6 +31,7 @@ const current = (href: string) => {
           <li>
             <a
               href={withBase(href)}
+              data-astro-prefetch="viewport"
               aria-current={current(href) ? 'page' : undefined}
               class="aria-[current=page]:text-foreground hover:text-foreground no-underline aria-[current=page]:underline"
             >

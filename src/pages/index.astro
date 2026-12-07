@@ -33,7 +33,7 @@ const recent = posts.slice(0, gloss.homePosts);
         <PostList posts={recent} />
         {posts.length > recent.length && (
           <p class="font-ui mt-5 text-sm">
-            <a href={withBase('/posts/')} class="underline">
+            <a href={withBase('/posts/')} data-astro-prefetch="viewport" class="underline">
               {ui.allEssays(posts.length)}
             </a>
           </p>

@@ -90,7 +90,12 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
           class="border-border mt-6 grid gap-4 border-t pt-5 sm:grid-cols-2"
         >
           {older && (
-            <a href={postPath(older)} rel="prev" class="group no-underline">
+            <a
+              href={postPath(older)}
+              data-astro-prefetch="viewport"
+              rel="prev"
+              class="group no-underline"
+            >
               <span class="text-muted block">{ui.earlier}</span>
               <span class="font-prose text-foreground text-lg group-hover:underline">
                 {older.data.title}
@@ -100,6 +105,7 @@ const url = absoluteUrl(`/posts/${post.id}/`, Astro.site ?? site.url);
           {newer && (
             <a
               href={postPath(newer)}
+              data-astro-prefetch="viewport"
               rel="next"
               class="group no-underline sm:col-start-2 sm:text-end"
             >

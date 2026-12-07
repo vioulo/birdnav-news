@@ -92,6 +92,8 @@ export default defineConfig({
   output: 'static',
   // Leave rss.xml and feed.json alone. `always` would redirect those URLs to a trailing slash.
   trailingSlash: 'ignore',
+  // Only marked page links prefetch. Astro skips background prefetch on slow/save-data connections.
+  prefetch: true,
   markdown: {
     // Astro 7 renders Markdown with Sätteri: plugins are mdast visitors, not remark plugins.
     // math: $…$ and $$…$$ become KaTeX HTML at build time (src/lib/math.ts). It runs last.

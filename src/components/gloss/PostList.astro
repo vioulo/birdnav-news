@@ -25,6 +25,7 @@ const month = new Intl.DateTimeFormat(site.locale, { month: 'short', timeZone: '
       <div class="min-w-0">
         <a
           href={postPath(post)}
+          data-astro-prefetch="viewport"
           class="text-lg leading-snug no-underline hover:underline"
           set:html={renderTitle(post.data.title)}
         />
