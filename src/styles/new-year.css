@@ -1,0 +1,25 @@
+/*
+  new-year.css -- the seasonal greeting line. Hidden unless the head script
+  sets html[data-new-year] from the Beijing date.
+*/
+
+.new-year-banner {
+  display: none;
+  padding-top: 0.85rem;
+  padding-bottom: 0.15rem;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+html[data-new-year] .new-year-banner {
+  display: block;
+}
+
+.ny-year::before {
+  content: var(--ny-year);
+}
+
+.ny-year::after {
+  content: ' ';
+}

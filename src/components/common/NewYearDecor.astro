@@ -1,0 +1,11 @@
+---
+// One greeting line above the header. Hidden until the head script in
+// Base.astro sets html[data-new-year] from the Beijing date. Off when
+// features.newYearDecor is false.
+import { newYear } from '../../config';
+---
+
+<p class="new-year-banner page">
+  <span class="ny-year"></span>
+  {newYear.greeting}
+</p>

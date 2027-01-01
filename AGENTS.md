@@ -16,7 +16,7 @@ pnpm preview          # serves dist/
 pnpm check            # astro check (types). Use `pnpm check 2>&1 | head -40`
 pnpm lint
 pnpm format
-pnpm test             # the margin-note and mark plugins, word counts, dates, slugs
+pnpm test             # the margin-note and mark plugins, word counts, dates, slugs, New Year window
 pnpm check:contrast   # WCAG AA for every colour token, light and dark
 
 # What CI also runs, after the build:
@@ -43,6 +43,7 @@ The signature is **the gloss**. Markdown footnotes become margin notes: `src/lib
 | Title template, JSON-LD owner, social cards                            | `src/config.ts` (`seo`)                                                                | `ogImages: false` falls back to `site.defaultOgImage`                                         |
 | Webfonts                                                               | `fonts` in `astro.config.mjs`, `font-size-adjust` in `src/styles/gloss.css`            | Three variables: `--font-body`, `--font-heading`, `--font-hand`. Self-hosted; no font CDN     |
 | Dark-mode toggle                                                       | `src/config.ts` (`features`)                                                           |                                                                                               |
+| New Year greeting                                                      | `src/config.ts` (`features.newYearDecor`, `newYear`)                                   | Also `NewYearDecor.astro`, `src/styles/new-year.css`, `src/lib/new-year.ts`. Off: set the flag false |
 | Analytics provider and id                                              | `src/config.ts` (`analytics`), `src/components/common/Analytics.astro`                 | `provider: null` renders nothing                                                              |
 | Colours, widths, radius                                                | `src/styles/theme.css`                                                                 | Override tokens from `src/styles/tokens.css`; do not edit that file. Preview at `/styleguide` |
 | The pencil underline colour                                            | `--hand-line` in `src/styles/gloss.css`                                                | An SVG: it cannot read `--primary`. Change both stroke colours with it                        |

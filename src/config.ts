@@ -37,7 +37,15 @@ export const gloss = {
 
 export const features = {
   darkMode: true,
+  // Seasonal greeting. The client shows it from 31 Dec through 20 Feb
+  // (Beijing time). Set false to leave the pages as they are all year.
+  newYearDecor: true,
 };
+
+// Reader-facing New Year copy. The year is filled in by the head script.
+export const newYear = {
+  greeting: '新年快乐',
+} as const;
 
 export const analytics = {
   provider: null as null | 'plausible' | 'ga4' | 'umami',

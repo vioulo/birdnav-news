@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './gloss.css';
 @import './theme.css';
+@import './new-year.css';
 
 /*
   Tailwind utilities read the tokens through @theme inline: bg-background,
