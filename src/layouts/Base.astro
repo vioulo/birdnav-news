@@ -7,7 +7,8 @@ import Header from '../components/common/Header.astro';
 import Footer from '../components/common/Footer.astro';
 import Analytics from '../components/common/Analytics.astro';
 import DemoBar from '../components/common/DemoBar.astro';
-import { site, ui } from '../config';
+import NewYearDecor from '../components/common/NewYearDecor.astro';
+import { features, site, ui } from '../config';
 import { withBase } from '../lib/paths';
 
 type Props = ComponentProps<typeof SEO>;
@@ -42,6 +43,34 @@ type Props = ComponentProps<typeof SEO>;
           document.documentElement.setAttribute('data-theme', saved);
       } catch {}
     </script>
+    {features.newYearDecor && <script is:inline>
+      // Beijing calendar, not the build clock. Keep the window in step with src/lib/new-year.ts.
+      try {
+        const ymd = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Shanghai',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+        const year = Number(ymd.slice(0, 4));
+        const month = Number(ymd.slice(5, 7));
+        const day = Number(ymd.slice(8, 10));
+        let phase = '';
+        if (month === 12 && day === 31) phase = 'new-year';
+        else if (month === 1 && day <= 20) phase = 'new-year';
+        else if (month === 1) phase = 'spring-eve';
+        else if (month === 2 && day <= 5) phase = 'spring-eve';
+        else if (month === 2 && day <= 19) phase = 'spring';
+        else if (month === 2 && day === 20) phase = 'lantern';
+        if (phase) {
+          const greetingYear = month === 12 ? year + 1 : year;
+          const root = document.documentElement;
+          root.setAttribute('data-new-year', phase);
+          root.setAttribute('data-ny-year', String(greetingYear));
+          root.style.setProperty('--ny-year', '"' + greetingYear + '"');
+        }
+      } catch {}
+    </script>}
   </head>
   <body class="bg-background text-foreground flex min-h-screen flex-col">
     <a
@@ -51,6 +80,7 @@ type Props = ComponentProps<typeof SEO>;
       {ui.skipToContent}
     </a>
     <DemoBar />
+    {features.newYearDecor && <NewYearDecor />}
     <Header />
     <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />

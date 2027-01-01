@@ -15,7 +15,7 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node --experimental-strip-types --no-warnings src/lib/gloss.check.ts && node --experimental-strip-types --no-warnings src/lib/posts.check.ts"
+    "test": "node --experimental-strip-types --no-warnings src/lib/gloss.check.ts && node --experimental-strip-types --no-warnings src/lib/posts.check.ts && node --experimental-strip-types --no-warnings src/lib/new-year.check.ts"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.1",

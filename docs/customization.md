@@ -14,6 +14,8 @@ Use `src/config.ts` for site settings. For post fields and body syntax, see [文
 | `gloss.homePosts`          | Number of recent posts on the home page; currently 7                                   |
 | `gloss.marginNotes`        | Margin notes when `true`, ordinary footnotes when `false`                              |
 | `features.darkMode`        | Show the system/light/dark toggle; system preference still applies when hidden         |
+| `features.newYearDecor`    | Seasonal greeting and ornaments. `false` turns them off. See below.                    |
+| `newYear`                  | Greeting and handwritten lines for the seasonal banner                                 |
 | `ui`                       | Interface labels, dates, reading time, navigation, and error-page copy                 |
 | `analytics`                | Optional provider, ID, and self-hosted origin; `provider: null` disables the component |
 
@@ -45,6 +47,10 @@ Replace `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png
 ## Verification
 
 Run `pnpm check && pnpm build`. After colour changes, also run `pnpm check:contrast`; after changes in `src/lib/`, run `pnpm test`. Inspect layout and colour changes on a long post at 360px and at least 1280px, including margin notes and both colour modes. The development styleguide is at `/news/styleguide`.
+
+## New Year decorations
+
+When `features.newYearDecor` is `true`, a short greeting sits above the header from 31 December through 20 February, Beijing time. The dates are read in the browser, so a cached build still turns the ornaments on and off on the right day. 31 December through 20 January: `{year} 新年快乐`. 21 January through 5 February: `新春快乐`. 6–19 February: `春节快乐`. 20 February: `元宵快乐`. In 2027 the Spring Festival lines also say `丁未羊年`. Light hanging lanterns appear in the page corners from 80rem up. Set `features.newYearDecor` to `false` to hide all of it. The markup lives in `src/components/common/NewYearDecor.astro`, the styles in `src/styles/new-year.css`, and the date window in `src/lib/new-year.ts`.
 
 ## Archive month filter
 
