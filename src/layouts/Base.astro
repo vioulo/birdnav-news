@@ -55,18 +55,11 @@ type Props = ComponentProps<typeof SEO>;
         const year = Number(ymd.slice(0, 4));
         const month = Number(ymd.slice(5, 7));
         const day = Number(ymd.slice(8, 10));
-        let phase = '';
-        if (month === 12 && day === 31) phase = 'new-year';
-        else if (month === 1 && day <= 20) phase = 'new-year';
-        else if (month === 1) phase = 'spring-eve';
-        else if (month === 2 && day <= 5) phase = 'spring-eve';
-        else if (month === 2 && day <= 19) phase = 'spring';
-        else if (month === 2 && day === 20) phase = 'lantern';
-        if (phase) {
+        const inSeason = (month === 12 && day === 31) || month === 1 || (month === 2 && day <= 20);
+        if (inSeason) {
           const greetingYear = month === 12 ? year + 1 : year;
           const root = document.documentElement;
-          root.setAttribute('data-new-year', phase);
-          root.setAttribute('data-ny-year', String(greetingYear));
+          root.setAttribute('data-new-year', '');
           root.style.setProperty('--ny-year', '"' + greetingYear + '"');
         }
       } catch {}

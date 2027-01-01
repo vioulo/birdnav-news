@@ -37,27 +37,14 @@ export const gloss = {
 
 export const features = {
   darkMode: true,
-  // Seasonal greeting and ornaments. The client shows them from 31 Dec through
-  // 20 Feb (Beijing time). Set false to leave the pages as they are all year.
+  // Seasonal greeting. The client shows it from 31 Dec through 20 Feb
+  // (Beijing time). Set false to leave the pages as they are all year.
   newYearDecor: true,
 };
 
-// Reader-facing New Year copy. The English lines are the short handwritten asides.
+// Reader-facing New Year copy. The year is filled in by the head script.
 export const newYear = {
-  greetings: {
-    newYear: '新年快乐',
-    springEve: '新春快乐',
-    spring: '春节快乐',
-    lantern: '元宵快乐',
-  },
-  // Shown with the Spring Festival greeting in 2027 only.
-  yearOfTheGoat: '丁未羊年',
-  notes: {
-    newYear: 'Happy New Year',
-    springEve: 'Spring Festival is near',
-    spring: 'Happy Spring Festival',
-    lantern: 'Happy Lantern Festival',
-  },
+  greeting: '新年快乐',
 } as const;
 
 export const analytics = {

@@ -1,186 +1,25 @@
 /*
-  new-year.css -- seasonal ornaments. Hidden unless the head script sets
-  html[data-new-year] from the Beijing date. Colours stay in this file so the
-  pencil-blue theme is unchanged the rest of the year.
-
-  Greeting ink is checked at WCAG AA against --background in both modes.
-  Gold is for strokes, not text.
+  new-year.css -- the seasonal greeting line. Hidden unless the head script
+  sets html[data-new-year] from the Beijing date.
 */
 
-:root {
-  --ny-ink: light-dark(#8f1d2c, #f0c2b8);
-  --ny-gold: light-dark(#7a5b16, #e0c27a);
-  --ny-line: light-dark(#8f1d2c, #e8b4a8);
-}
-
-.new-year-decor {
-  display: none;
-}
-
-html[data-new-year] .new-year-decor {
-  display: block;
-}
-
 .new-year-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.75rem;
+  display: none;
   padding-top: 0.85rem;
   padding-bottom: 0.15rem;
-  border-top: 2px solid var(--ny-line);
-  color: var(--ny-ink);
-}
-
-.new-year-lantern {
-  display: block;
-  width: 1.15rem;
-  height: 1.7rem;
-  flex: none;
-  color: var(--ny-ink);
-  pointer-events: none;
-}
-
-.new-year-copy {
+  color: var(--foreground);
   font-size: 1.05rem;
   line-height: 1.4;
 }
 
-.new-year-copy [data-ny-show] {
-  display: none;
-}
-
-html[data-new-year='new-year'] .new-year-copy [data-ny-show='new-year'],
-html[data-new-year='spring-eve'] .new-year-copy [data-ny-show='spring-eve'],
-html[data-new-year='spring'] .new-year-copy [data-ny-show='spring'],
-html[data-new-year='lantern'] .new-year-copy [data-ny-show='lantern'] {
-  display: inline;
+html[data-new-year] .new-year-banner {
+  display: block;
 }
 
 .ny-year::before {
   content: var(--ny-year);
 }
 
-.ny-goat {
-  display: none;
-}
-
-html[data-ny-year='2027'][data-new-year='spring-eve'] .ny-goat,
-html[data-ny-year='2027'][data-new-year='spring'] .ny-goat,
-html[data-ny-year='2027'][data-new-year='lantern'] .ny-goat {
-  display: inline;
-}
-
-.hand.new-year-note {
-  display: none;
-  color: var(--ny-gold);
-  font-size: 1.15rem;
-  line-height: 1.2;
-}
-
-html[data-new-year='new-year'] .new-year-note[data-ny-show='new-year'],
-html[data-new-year='spring-eve'] .new-year-note[data-ny-show='spring-eve'],
-html[data-new-year='spring'] .new-year-note[data-ny-show='spring'],
-html[data-new-year='lantern'] .new-year-note[data-ny-show='lantern'] {
-  display: inline;
-}
-
-.new-year-ornaments {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.new-year-corner {
-  position: absolute;
-  top: 7.25rem;
-  width: 2.1rem;
-  height: 4.4rem;
-  color: var(--ny-ink);
-  transform-origin: top center;
-}
-
-.new-year-corner-left {
-  left: 0.4rem;
-}
-
-.new-year-corner-right {
-  right: 0.4rem;
-}
-
-.new-year-spark {
-  position: absolute;
-  width: 0.45rem;
-  height: 0.45rem;
-  color: var(--ny-gold);
-}
-
-.new-year-spark-a {
-  top: 12.1rem;
-  left: 1.15rem;
-}
-
-.new-year-spark-b {
-  top: 12.8rem;
-  right: 1.3rem;
-}
-
-html[data-new-year] .new-year-corner {
-  animation: ny-sway 5.5s ease-in-out infinite;
-}
-
-html[data-new-year] .new-year-corner-right {
-  animation-delay: -2.4s;
-}
-
-html[data-new-year] .new-year-spark {
-  animation: ny-twinkle 3.8s ease-in-out infinite;
-}
-
-html[data-new-year] .new-year-spark-b {
-  animation-delay: -1.6s;
-}
-
-@keyframes ny-sway {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-
-@keyframes ny-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-/* Corner lanterns sit in the empty side paper. Below 80rem the page fills the width. */
-@media (max-width: 79.99rem) {
-  .new-year-ornaments {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-new-year] .new-year-corner,
-  html[data-new-year] .new-year-spark {
-    animation: none;
-  }
-}
-
-@supports not (color: light-dark(#000, #fff)) {
-  :root {
-    --ny-ink: #8f1d2c;
-    --ny-gold: #7a5b16;
-    --ny-line: #8f1d2c;
-  }
+.ny-year::after {
+  content: ' ';
 }
